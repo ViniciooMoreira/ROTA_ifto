@@ -34,27 +34,31 @@ Repositório: [https://github.com/terrariaViniboy/ROTA_ifto](https://github.com/
 
 ## Funcionalidades
 
-O que já existe no código hoje:
+O que já existe no código hoje (v2.2):
 
 **Para qualquer visitante**
 
-- **Início** — lista apenas os eventos marcados como ativos
-- **Eventos e estabelecimentos** — listar e ver detalhes (sem criar, editar ou excluir)
-- **Guia do evento** — lugares ligados ao evento, com filtro por categoria (`hospedagem`, `alimentacao`, `transporte`, `emergencia`)
-- **Busca no guia** — filtra os cartões enquanto você digita (nome, endereço, categoria e código)
-- **Atalhos** — abrir WhatsApp (`wa.me`) e rota no Google Maps (link informado ou busca pelo endereço)
+- **Início** — vitrine com cabeçalho oficial do IFTO e cards dos eventos ativos com foto/banner de capa, cidade, período e contagem de locais
+- **Guia do evento com abas** — navegação por **Programação**, **Mapa do Campus** e **Locais**
+- **Programação interativa (esportiva e acadêmica)** — filtros por dia, busca instantânea, categoria/modalidade, local/quadra/auditório, suporte opcional a palestrante (`speaker`) e sala (`room`), e favoritos salvos no navegador (`localStorage`)
+- **Mapa dos blocos do campus** — vista aérea numerada (blocos 1 a 10 com legenda e rota no Google Maps), imagem personalizada enviada pelo admin ou oculto por evento
+- **Mural de avisos** — comunicados informativos e alertas urgentes publicados pela coordenação no topo do guia
+- **Locais do evento** — estabelecimentos vinculados ao evento e compartilhados pela cidade, com filtro por categoria (`hospedagem`, `alimentacao`, `transporte`, `emergencia`), subcategorias, minimapa gratuito do Google Maps (`output=embed`), links de WhatsApp (`wa.me`), Instagram, Google Maps e apps locais de mobilidade (POP Move, IUBY e TiFu com Google Play e App Store)
+- **Busca instantânea** — funciona em tempo real tanto no guia do evento quanto na lista geral de estabelecimentos (`/establishments`)
 
 **Para o administrador (após login)**
 
-- Cadastrar, editar e excluir eventos e estabelecimentos
-- Botão **Sair** no menu
-- Proteção no servidor: rotas de escrita ficam sob `/admin/...` e exigem sessão de admin
+- **CRUD de cidades e campi (`/admin/cities`)** — cadastro de cidades com endereço do campus, mapa padrão e gestão centralizada de estabelecimentos compartilhados entre eventos da mesma cidade
+- **CRUD de eventos (`/admin/events`)** — seleção de cidade, upload de banner de capa, configuração do mapa do campus e cadastro de programações iniciais
+- **CRUD de programações (`/admin/events/{event}/schedules`)** — criação, edição e exclusão de jogos, palestras, oficinas e apresentações
+- **Mural de avisos (`/admin/events/{event}/notices`)** — publicação e remoção de avisos diretamente no topo do guia
+- **CRUD de estabelecimentos (`/admin/establishments`)** — gestão completa direto na aba **Locais** do guia ou dentro da página da cidade
+- Menu superior simplificado (**Início**, **Eventos**, **Cidades** e **Sair**) e proteção no servidor via middleware `EnsureAdmin`
 
 **Outros**
 
-- **Testes automatizados** — guia público, CRUD, validação e bloqueio de visitante
-
-> O campo de busca na lista geral de estabelecimentos ainda é só visual.
+- **Seeder multi-evento (`php artisan db:seed`)** — popula a cidade **Paraíso do Tocantins - TO**, os estabelecimentos de demonstração e dois eventos completos: **JIFTO 2026** (esportivo) e **JICE 2026** (acadêmico/científico)
+- **Testes automatizados** — 44 testes e 255 asserções cobrindo guia público, CRUDs (eventos, estabelecimentos, cidades, programações e avisos), validação e bloqueio de visitante
 
 ## Demonstração
 
@@ -87,20 +91,20 @@ Node.js: o Vite 7 exige `^20.19.0` ou `>=22.12.0` (conforme `engines` do pacote 
 ```text
 ROTA_ifto/
 ├── app/
-│   ├── Http/Controllers/   # Site público e Admin (login)
-│   ├── Http/Middleware/    # Verificação de admin
-│   └── Models/             # Event, Establishment e User
+│   ├── Http/Controllers/   # Site público, Admin, Cities, Events, Schedules, Notices e Establishments
+│   ├── Http/Middleware/    # EnsureAdmin (verificação de sessão administrativa)
+│   └── Models/             # City, Event, EventSchedule, EventNotice, Establishment e User
 ├── config/admin.php        # Lê ADMIN_USER e ADMIN_PASSWORD do .env
 ├── database/
-│   ├── migrations/         # Tabelas do app e do Laravel
-│   └── seeders/            # Seeder padrão (usuário de teste)
-├── public/                 # Entrada HTTP e assets públicos
+│   ├── migrations/         # Tabelas do app (cities, events, event_schedules, event_notices, establishments)
+│   └── seeders/            # DatabaseSeeder + ParaisoDemoSeeder (JIFTO 2026, JICE 2026 e locais)
+├── public/                 # Entrada HTTP, imagens de banners e mapa do campus
 ├── resources/
 │   ├── css/                # Estilos (Tailwind + CSS do guia)
-│   ├── js/                 # Entrada Vite / busca do guia
-│   └── views/              # Telas Blade (site e admin)
+│   ├── js/                 # Entrada Vite, abas do guia, filtro de programação e buscas em tempo real
+│   └── views/              # Telas Blade (home, events, cities, schedules, establishments e admin)
 ├── routes/web.php          # Rotas públicas e /admin
-└── tests/Feature/          # Testes do guia, cadastros e proteção
+└── tests/Feature/          # Testes do guia, CRUDs, cidades, programações, avisos e proteção admin
 ```
 
 ## Como rodar o projeto
@@ -235,26 +239,26 @@ Os testes usam SQLite em memória (`phpunit.xml`).
 ### Observações
 
 - `composer run setup` instala dependências, copia `.env` se faltar, gera a chave, roda `migrate --force`, instala o npm e faz `npm run build`. Ainda assim é preciso configurar o banco no `.env` **antes** do migrate, se não for o padrão esperado na sua máquina.
-- O seeder padrão (`php artisan db:seed`) cria apenas um usuário de teste do Laravel. **Não** popula eventos nem estabelecimentos e **não** é o login do admin do Rota IFTO.
+- O seeder padrão (`php artisan db:seed`) executa o `ParaisoDemoSeeder`, populando a cidade **Paraíso do Tocantins - TO**, os estabelecimentos de demonstração e os eventos **JIFTO 2026** e **JICE 2026** (é idempotente e pode ser reexecutado sem duplicar registros). Ele **não** cria o login do admin — as credenciais de admin vêm exclusivamente do `.env`.
 - Não versionamos `.env` nem arquivos `*.sqlite*`.
 
 ## Como usar
 
 **Visitante**
 
-1. No **Início**, abra o guia de um evento ativo — ou use **Guia** na lista de eventos.
-2. No guia, filtre por categoria, use a busca e os atalhos de WhatsApp / Maps.
+1. No **Início**, escolha um evento ativo (com banner de capa) — ou acesse **Eventos** no topo.
+2. No guia do evento, navegue entre as abas **Programação**, **Mapa do Campus** e **Locais**, filtre por dia/categoria, salve favoritos e use os atalhos de WhatsApp, Instagram, Maps e apps de mobilidade.
 
 **Administrador**
 
 1. Acesse `/admin` (não há link no menu público; digite a URL).
 2. Entre com o usuário e a senha definidos no seu `.env`.
-3. Cadastre eventos e estabelecimentos; use **Sair** quando terminar.
+3. Gerencie **Cidades** (e os estabelecimentos compartilhados da cidade), **Eventos** (com banner e mapa do campus), **Programação** e **Mural de Avisos**; use **Sair** quando terminar.
 
 ## Área administrativa
 
 - Login em **`/admin`**. Depois do login, o painel fica em `/admin/painel`.
-- Criar, editar e excluir ficam sob rotas `/admin/events/...` e `/admin/establishments/...`, protegidas no servidor.
+- Criar, editar e excluir ficam sob rotas `/admin/cities/...`, `/admin/events/...`, `/admin/events/{event}/schedules`, `/admin/schedules/{schedule}`, `/admin/events/{event}/notices`, `/admin/notices/{notice}` e `/admin/establishments/...`, todas protegidas no servidor.
 - Credenciais **somente** no `.env` (nunca no código nem no GitHub):
 
 ```env
@@ -268,13 +272,16 @@ Use valores próprios no `.env` local. O `.env.example` traz apenas exemplos gen
 
 ## Roadmap
 
-Ideias para as próximas versões (ainda não implementadas):
+Evolução planejada e entregas concluídas:
 
 - [x] Área administrativa com login e proteção das rotas de escrita
 - [x] Busca em tempo real no guia do evento
-- [ ] Busca real na lista geral de estabelecimentos
-- [ ] Melhorias de formulários e acessibilidade nas telas de cadastro
-- [ ] Dados de demonstração (seed) opcionais para quem for testar o guia
+- [x] Minimapa Google Maps, subcategorias, Instagram e apps locais de mobilidade
+- [x] Busca real na lista geral de estabelecimentos
+- [x] Dados de demonstração (`ParaisoDemoSeeder` via `php artisan db:seed`) com JIFTO 2026 e JICE 2026
+- [x] Programação interativa (esportiva e acadêmica), mapa do campus configurável, mural de avisos, banners de eventos e CRUD de cidades
+- [ ] Melhorias de acessibilidade nos formulários de cadastro e edição
+- [ ] Sistema de avaliações/comentários e suporte offline (PWA)
 
 ## Como contribuir
 
