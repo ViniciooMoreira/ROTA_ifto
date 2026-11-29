@@ -1,2 +1,5 @@
 import './bootstrap';
 import './guide-search';
+import './schedule-filter';
+import './guide-tabs';
+import './establishments-search';

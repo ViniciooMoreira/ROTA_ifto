@@ -90,6 +90,9 @@ class PublicGuideTest extends TestCase
         $response->assertSee('18 vagas');
         $response->assertSee('Chamar no WhatsApp');
         $response->assertSee('Abrir Rota no Maps');
+        $response->assertSee('Abrir localização no Google Maps');
+        $response->assertSee('images/mapa-campus-paraiso.jpg', false);
+        $response->assertSee(htmlspecialchars($event->googleMapsUrl(), ENT_QUOTES), false);
         $response->assertSee('https://wa.me/5563911112222', false);
         $response->assertSee(htmlspecialchars($hotel->googleMapsUrl(), ENT_QUOTES), false);
         $response->assertSee('pill--alert', false);
@@ -175,6 +178,31 @@ class PublicGuideTest extends TestCase
         $transportResponse->assertSee('Google Play');
         $transportResponse->assertSee('App Store');
         $transportResponse->assertSee('https://play.google.com/store/apps/details?id=br.com.tifu.app', false);
+    }
+
+    public function test_guide_displays_event_schedule_with_venue_maps_link(): void
+    {
+        $event = $this->event(['name' => 'JIFTO 2026']);
+        \App\Models\EventSchedule::query()->create([
+            'event_id' => $event->id,
+            'day_date' => '2026-11-30',
+            'day_label' => 'Segunda-feira',
+            'start_time' => '19:00',
+            'end_time' => '21:00',
+            'sport' => 'Geral',
+            'title' => 'Cerimônia de Abertura Oficial',
+            'venue_name' => 'Escola Estadual Profª Rita Andrade Santos',
+            'venue_address' => 'Rua 13, Setor Jardim América, Paraíso do Tocantins - TO',
+            'venue_maps_url' => 'https://www.google.com/maps/search/?api=1&query=Escola+Estadual+Rita+Andrade+Santos',
+        ]);
+
+        $response = $this->get(route('events.guide', $event));
+
+        $response->assertOk();
+        $response->assertSee('Programação do Evento');
+        $response->assertSee('Cerimônia de Abertura Oficial');
+        $response->assertSee('Escola Estadual Profª Rita Andrade Santos');
+        $response->assertSee('https://www.google.com/maps/search/?api=1&amp;query=Escola+Estadual+Rita+Andrade+Santos', false);
     }
 
     private function event(array $overrides = []): Event

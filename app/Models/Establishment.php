@@ -45,6 +45,7 @@ class Establishment extends Model
      */
     protected $fillable = [
         'event_id',
+        'city_id',
         'name',
         'code',
         'category',
@@ -73,6 +74,11 @@ class Establishment extends Model
     public function event(): BelongsTo
     {
         return $this->belongsTo(Event::class);
+    }
+
+    public function city(): BelongsTo
+    {
+        return $this->belongsTo(City::class);
     }
 
     /**

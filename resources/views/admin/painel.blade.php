@@ -10,8 +10,8 @@
     <header class="page-head">
         <div>
             <p class="card-kicker">Administração</p>
-            <h1 class="page-title">Painel</h1>
-            <p class="muted">Você está logado. O cadastro de eventos e estabelecimentos nesta área entra na próxima etapa.</p>
+            <h1 class="page-title">Área Administrativa</h1>
+            <p class="muted">Sessão ativa. Você pode criar e editar eventos, programações, avisos, cidades e estabelecimentos.</p>
         </div>
         <form method="post" action="{{ route('admin.logout') }}">
             @csrf
@@ -19,7 +19,8 @@
         </form>
     </header>
 
-    <div class="notice with-space" role="status">
-        Login ativo. A sessão expira após um tempo sem uso (veja SESSION_LIFETIME no .env).
+    <div class="card-actions with-space">
+        <a href="{{ route('events.index') }}" class="button">Ir para Eventos</a>
+        <a href="{{ route('cities.index') }}" class="button button--outline">Gerenciar Cidades</a>
     </div>
 @endsection

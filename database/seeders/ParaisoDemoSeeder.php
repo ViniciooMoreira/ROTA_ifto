@@ -2,27 +2,40 @@
 
 namespace Database\Seeders;
 
+use App\Models\City;
 use App\Models\Establishment;
 use App\Models\Event;
+use App\Models\EventNotice;
+use App\Models\EventSchedule;
 use Illuminate\Database\Seeder;
 
 class ParaisoDemoSeeder extends Seeder
 {
     /**
-     * Popula um evento de demonstração no IFTO Campus Paraíso do Tocantins
-     * com estabelecimentos reais da cidade (hospedagem, alimentação por tipo,
-     * apps de transporte com links de lojas, hospital, UBS e farmácias).
+     * Popula a cidade de Paraíso do Tocantins - TO com estabelecimentos reais
+     * e dois eventos de demonstração (JIFTO 2026 e JICE 2026).
      */
     public function run(): void
     {
+        $paraisoCity = City::query()->updateOrCreate(
+            ['name' => 'Paraíso do Tocantins - TO'],
+            [
+                'campus_address' => 'IFTO Campus Paraíso do Tocantins, Distrito Agroindustrial, BR-153, KM 480',
+                'campus_map_mode' => Event::CAMPUS_MAP_PARAISO,
+            ],
+        );
+
         $event = Event::query()->updateOrCreate(
             ['name' => 'JIFTO 2026 — Etapa Paraíso'],
             [
-                'city' => 'Paraíso do Tocantins - TO',
-                'start_date' => '2026-11-26',
-                'end_date' => '2026-11-29',
-                'location_address' => 'IFTO Campus Paraíso do Tocantins, Distrito Agroindustrial, BR-153, KM 480',
+                'city_id' => $paraisoCity->id,
+                'city' => $paraisoCity->name,
+                'start_date' => '2026-11-30',
+                'end_date' => '2026-12-04',
+                'location_address' => $paraisoCity->campus_address,
                 'is_active' => true,
+                'campus_map_mode' => Event::CAMPUS_MAP_PARAISO,
+                'banner_image' => 'images/events/banner-jifto-2026.jpg',
             ],
         );
 
@@ -849,8 +862,567 @@ class ParaisoDemoSeeder extends Seeder
         foreach ($places as $place) {
             Establishment::query()->updateOrCreate(
                 ['code' => $place['code']],
-                array_merge($place, ['event_id' => $event->id]),
+                array_merge($place, [
+                    'event_id' => $event->id,
+                    'city_id' => $paraisoCity->id,
+                ]),
             );
         }
+
+        $ritaName = 'Escola Estadual Profª Rita Andrade Santos';
+        $ritaAddress = 'Rua 13, S/N, esq. Rua 01, Setor Jardim América, Paraíso do Tocantins - TO';
+        $ritaMaps = 'https://www.google.com/maps/search/?api=1&query=Escola+Estadual+Rita+Andrade+Santos+Para%C3%ADso+do+Tocantins+-+TO';
+
+        $campusName = 'IFTO Campus Paraíso (Ginásio Poliesportivo)';
+        $campusAddress = 'Distrito Agroindustrial, BR-153, KM 480, Paraíso do Tocantins - TO';
+        $campusMaps = 'https://www.google.com/maps/search/?api=1&query=IFTO+Campus+Para%C3%ADso+do+Tocantins';
+
+        $complexoName = 'Complexo Poliesportivo Ademir Barbosa Rêgo (Pouso Alegre)';
+        $complexoAddress = 'Praça do Estudante, Av. Paraíso, Setor Pouso Alegre, Paraíso do Tocantins - TO';
+        $complexoMaps = 'https://www.google.com/maps/search/?api=1&query=Complexo+Poliesportivo+Ademir+Barbosa+Rego+Pouso+Alegre+Para%C3%ADso+do+Tocantins+-+TO';
+
+        $ercilioName = 'Ginásio de Esportes Ercílio Bezerra de Castro';
+        $ercilioAddress = 'Rua Tocantins, S/N, Centro, Paraíso do Tocantins - TO';
+        $ercilioMaps = 'https://www.google.com/maps/search/?api=1&query=Gin%C3%A1sio+de+Esportes+Erc%C3%ADlio+Bezerra+Para%C3%ADso+do+Tocantins+-+TO';
+
+        $schedules = [
+            // Segunda-feira — Abertura
+            [
+                'day_date' => '2026-11-30',
+                'day_label' => 'Segunda-feira',
+                'start_time' => '18:00',
+                'end_time' => '19:00',
+                'sport' => 'Geral',
+                'title' => 'Credenciamento e Recepção das Delegações',
+                'venue_name' => $ritaName,
+                'venue_address' => $ritaAddress,
+                'venue_maps_url' => $ritaMaps,
+            ],
+            [
+                'day_date' => '2026-11-30',
+                'day_label' => 'Segunda-feira',
+                'start_time' => '19:00',
+                'end_time' => '21:00',
+                'sport' => 'Geral',
+                'title' => 'Cerimônia de Abertura Oficial — JIFTO 2026',
+                'venue_name' => $ritaName,
+                'venue_address' => $ritaAddress,
+                'venue_maps_url' => $ritaMaps,
+            ],
+
+            // Terça-feira — Fase de Grupos (08h-12h e 14h-18h)
+            [
+                'day_date' => '2026-12-01',
+                'day_label' => 'Terça-feira',
+                'start_time' => '08:00',
+                'end_time' => '12:00',
+                'sport' => 'Futsal',
+                'title' => 'Futsal Masculino — Fase de Grupos (1ª Rodada)',
+                'venue_name' => $campusName,
+                'venue_address' => $campusAddress,
+                'venue_maps_url' => $campusMaps,
+            ],
+            [
+                'day_date' => '2026-12-01',
+                'day_label' => 'Terça-feira',
+                'start_time' => '08:00',
+                'end_time' => '12:00',
+                'sport' => 'Vôlei',
+                'title' => 'Vôlei de Quadra (Masc. e Fem.) — Fase de Grupos',
+                'venue_name' => $complexoName,
+                'venue_address' => $complexoAddress,
+                'venue_maps_url' => $complexoMaps,
+            ],
+            [
+                'day_date' => '2026-12-01',
+                'day_label' => 'Terça-feira',
+                'start_time' => '08:00',
+                'end_time' => '12:00',
+                'sport' => 'Vôlei de Areia',
+                'title' => 'Vôlei de Areia (Duplas) — Fase de Grupos',
+                'venue_name' => $complexoName,
+                'venue_address' => $complexoAddress,
+                'venue_maps_url' => $complexoMaps,
+            ],
+            [
+                'day_date' => '2026-12-01',
+                'day_label' => 'Terça-feira',
+                'start_time' => '08:00',
+                'end_time' => '12:00',
+                'sport' => 'Futsal',
+                'title' => 'Futsal Feminino — Fase de Grupos (1ª Rodada)',
+                'venue_name' => $ercilioName,
+                'venue_address' => $ercilioAddress,
+                'venue_maps_url' => $ercilioMaps,
+            ],
+            [
+                'day_date' => '2026-12-01',
+                'day_label' => 'Terça-feira',
+                'start_time' => '08:00',
+                'end_time' => '12:00',
+                'sport' => 'Tênis de Mesa',
+                'title' => 'Tênis de Mesa — Eliminatórias',
+                'venue_name' => 'IFTO Campus Paraíso (Auditório)',
+                'venue_address' => $campusAddress,
+                'venue_maps_url' => $campusMaps,
+            ],
+            [
+                'day_date' => '2026-12-01',
+                'day_label' => 'Terça-feira',
+                'start_time' => '14:00',
+                'end_time' => '18:00',
+                'sport' => 'Futsal',
+                'title' => 'Futsal Masculino — Fase de Grupos (2ª Rodada)',
+                'venue_name' => $campusName,
+                'venue_address' => $campusAddress,
+                'venue_maps_url' => $campusMaps,
+            ],
+            [
+                'day_date' => '2026-12-01',
+                'day_label' => 'Terça-feira',
+                'start_time' => '14:00',
+                'end_time' => '18:00',
+                'sport' => 'Handebol',
+                'title' => 'Handebol (Masc. e Fem.) — Fase de Grupos',
+                'venue_name' => $ercilioName,
+                'venue_address' => $ercilioAddress,
+                'venue_maps_url' => $ercilioMaps,
+            ],
+            [
+                'day_date' => '2026-12-01',
+                'day_label' => 'Terça-feira',
+                'start_time' => '14:00',
+                'end_time' => '18:00',
+                'sport' => 'Vôlei',
+                'title' => 'Vôlei de Quadra — 2ª Rodada',
+                'venue_name' => $complexoName,
+                'venue_address' => $complexoAddress,
+                'venue_maps_url' => $complexoMaps,
+            ],
+            [
+                'day_date' => '2026-12-01',
+                'day_label' => 'Terça-feira',
+                'start_time' => '14:00',
+                'end_time' => '18:00',
+                'sport' => 'Vôlei de Areia',
+                'title' => 'Vôlei de Areia — 2ª Rodada',
+                'venue_name' => $complexoName,
+                'venue_address' => $complexoAddress,
+                'venue_maps_url' => $complexoMaps,
+            ],
+            [
+                'day_date' => '2026-12-01',
+                'day_label' => 'Terça-feira',
+                'start_time' => '14:00',
+                'end_time' => '18:00',
+                'sport' => 'Xadrez',
+                'title' => 'Xadrez — Rodadas 1 a 3',
+                'venue_name' => 'IFTO Campus Paraíso (Biblioteca do Campus)',
+                'venue_address' => $campusAddress,
+                'venue_maps_url' => $campusMaps,
+            ],
+
+            // Quarta-feira — Classificatórias (08h-12h e 14h-18h)
+            [
+                'day_date' => '2026-12-02',
+                'day_label' => 'Quarta-feira',
+                'start_time' => '08:00',
+                'end_time' => '12:00',
+                'sport' => 'Futsal',
+                'title' => 'Futsal Masculino — Classificatórias',
+                'venue_name' => $campusName,
+                'venue_address' => $campusAddress,
+                'venue_maps_url' => $campusMaps,
+            ],
+            [
+                'day_date' => '2026-12-02',
+                'day_label' => 'Quarta-feira',
+                'start_time' => '08:00',
+                'end_time' => '12:00',
+                'sport' => 'Futsal',
+                'title' => 'Futsal Feminino — Classificatórias',
+                'venue_name' => $ercilioName,
+                'venue_address' => $ercilioAddress,
+                'venue_maps_url' => $ercilioMaps,
+            ],
+            [
+                'day_date' => '2026-12-02',
+                'day_label' => 'Quarta-feira',
+                'start_time' => '08:00',
+                'end_time' => '12:00',
+                'sport' => 'Vôlei',
+                'title' => 'Vôlei de Quadra — Classificatórias',
+                'venue_name' => $complexoName,
+                'venue_address' => $complexoAddress,
+                'venue_maps_url' => $complexoMaps,
+            ],
+            [
+                'day_date' => '2026-12-02',
+                'day_label' => 'Quarta-feira',
+                'start_time' => '08:00',
+                'end_time' => '12:00',
+                'sport' => 'Vôlei de Areia',
+                'title' => 'Vôlei de Areia — Quartas de Final',
+                'venue_name' => $complexoName,
+                'venue_address' => $complexoAddress,
+                'venue_maps_url' => $complexoMaps,
+            ],
+            [
+                'day_date' => '2026-12-02',
+                'day_label' => 'Quarta-feira',
+                'start_time' => '08:00',
+                'end_time' => '12:00',
+                'sport' => 'Basquete',
+                'title' => 'Basquete (Masc. e Fem.) — Fase de Grupos',
+                'venue_name' => $complexoName,
+                'venue_address' => $complexoAddress,
+                'venue_maps_url' => $complexoMaps,
+            ],
+            [
+                'day_date' => '2026-12-02',
+                'day_label' => 'Quarta-feira',
+                'start_time' => '14:00',
+                'end_time' => '18:00',
+                'sport' => 'Handebol',
+                'title' => 'Handebol — Classificatórias',
+                'venue_name' => $ercilioName,
+                'venue_address' => $ercilioAddress,
+                'venue_maps_url' => $ercilioMaps,
+            ],
+            [
+                'day_date' => '2026-12-02',
+                'day_label' => 'Quarta-feira',
+                'start_time' => '14:00',
+                'end_time' => '18:00',
+                'sport' => 'Futsal',
+                'title' => 'Futsal Masculino — Quartas de Final',
+                'venue_name' => $campusName,
+                'venue_address' => $campusAddress,
+                'venue_maps_url' => $campusMaps,
+            ],
+            [
+                'day_date' => '2026-12-02',
+                'day_label' => 'Quarta-feira',
+                'start_time' => '14:00',
+                'end_time' => '18:00',
+                'sport' => 'Basquete',
+                'title' => 'Basquete — Classificatórias',
+                'venue_name' => $complexoName,
+                'venue_address' => $complexoAddress,
+                'venue_maps_url' => $complexoMaps,
+            ],
+            [
+                'day_date' => '2026-12-02',
+                'day_label' => 'Quarta-feira',
+                'start_time' => '14:00',
+                'end_time' => '18:00',
+                'sport' => 'Tênis de Mesa',
+                'title' => 'Tênis de Mesa — Semifinais',
+                'venue_name' => 'IFTO Campus Paraíso (Auditório)',
+                'venue_address' => $campusAddress,
+                'venue_maps_url' => $campusMaps,
+            ],
+            [
+                'day_date' => '2026-12-02',
+                'day_label' => 'Quarta-feira',
+                'start_time' => '14:00',
+                'end_time' => '18:00',
+                'sport' => 'Xadrez',
+                'title' => 'Xadrez — Rodadas 4 e 5',
+                'venue_name' => 'IFTO Campus Paraíso (Biblioteca do Campus)',
+                'venue_address' => $campusAddress,
+                'venue_maps_url' => $campusMaps,
+            ],
+
+            // Quinta-feira — Semifinais (08h-12h e 14h-18h)
+            [
+                'day_date' => '2026-12-03',
+                'day_label' => 'Quinta-feira',
+                'start_time' => '08:00',
+                'end_time' => '12:00',
+                'sport' => 'Futsal',
+                'title' => 'Futsal Masculino — Semifinais',
+                'venue_name' => $campusName,
+                'venue_address' => $campusAddress,
+                'venue_maps_url' => $campusMaps,
+            ],
+            [
+                'day_date' => '2026-12-03',
+                'day_label' => 'Quinta-feira',
+                'start_time' => '08:00',
+                'end_time' => '12:00',
+                'sport' => 'Futsal',
+                'title' => 'Futsal Feminino — Semifinais',
+                'venue_name' => $ercilioName,
+                'venue_address' => $ercilioAddress,
+                'venue_maps_url' => $ercilioMaps,
+            ],
+            [
+                'day_date' => '2026-12-03',
+                'day_label' => 'Quinta-feira',
+                'start_time' => '08:00',
+                'end_time' => '12:00',
+                'sport' => 'Vôlei',
+                'title' => 'Vôlei de Quadra — Semifinais',
+                'venue_name' => $complexoName,
+                'venue_address' => $complexoAddress,
+                'venue_maps_url' => $complexoMaps,
+            ],
+            [
+                'day_date' => '2026-12-03',
+                'day_label' => 'Quinta-feira',
+                'start_time' => '08:00',
+                'end_time' => '12:00',
+                'sport' => 'Vôlei de Areia',
+                'title' => 'Vôlei de Areia — Semifinais',
+                'venue_name' => $complexoName,
+                'venue_address' => $complexoAddress,
+                'venue_maps_url' => $complexoMaps,
+            ],
+            [
+                'day_date' => '2026-12-03',
+                'day_label' => 'Quinta-feira',
+                'start_time' => '14:00',
+                'end_time' => '18:00',
+                'sport' => 'Handebol',
+                'title' => 'Handebol — Semifinais',
+                'venue_name' => $ercilioName,
+                'venue_address' => $ercilioAddress,
+                'venue_maps_url' => $ercilioMaps,
+            ],
+            [
+                'day_date' => '2026-12-03',
+                'day_label' => 'Quinta-feira',
+                'start_time' => '14:00',
+                'end_time' => '18:00',
+                'sport' => 'Basquete',
+                'title' => 'Basquete — Semifinais',
+                'venue_name' => $complexoName,
+                'venue_address' => $complexoAddress,
+                'venue_maps_url' => $complexoMaps,
+            ],
+            [
+                'day_date' => '2026-12-03',
+                'day_label' => 'Quinta-feira',
+                'start_time' => '14:00',
+                'end_time' => '18:00',
+                'sport' => 'Futsal',
+                'title' => 'Futsal — Disputas de 3º Lugar',
+                'venue_name' => $campusName,
+                'venue_address' => $campusAddress,
+                'venue_maps_url' => $campusMaps,
+            ],
+            [
+                'day_date' => '2026-12-03',
+                'day_label' => 'Quinta-feira',
+                'start_time' => '14:00',
+                'end_time' => '18:00',
+                'sport' => 'Xadrez',
+                'title' => 'Xadrez — Rodada Decisiva',
+                'venue_name' => 'IFTO Campus Paraíso (Biblioteca do Campus)',
+                'venue_address' => $campusAddress,
+                'venue_maps_url' => $campusMaps,
+            ],
+
+            // Sexta-feira — Todas as Finais no Campus (cedo) e Encerramento às 14h
+            [
+                'day_date' => '2026-12-04',
+                'day_label' => 'Sexta-feira',
+                'start_time' => '08:00',
+                'end_time' => '09:30',
+                'sport' => 'Futsal',
+                'title' => 'Finais — Futsal Feminino e Masculino',
+                'venue_name' => $campusName,
+                'venue_address' => $campusAddress,
+                'venue_maps_url' => $campusMaps,
+            ],
+            [
+                'day_date' => '2026-12-04',
+                'day_label' => 'Sexta-feira',
+                'start_time' => '09:30',
+                'end_time' => '11:00',
+                'sport' => 'Vôlei',
+                'title' => 'Finais — Vôlei de Quadra e Vôlei de Areia',
+                'venue_name' => $campusName,
+                'venue_address' => $campusAddress,
+                'venue_maps_url' => $campusMaps,
+            ],
+            [
+                'day_date' => '2026-12-04',
+                'day_label' => 'Sexta-feira',
+                'start_time' => '11:00',
+                'end_time' => '12:00',
+                'sport' => 'Handebol',
+                'title' => 'Finais — Handebol e Basquete',
+                'venue_name' => $campusName,
+                'venue_address' => $campusAddress,
+                'venue_maps_url' => $campusMaps,
+            ],
+            [
+                'day_date' => '2026-12-04',
+                'day_label' => 'Sexta-feira',
+                'start_time' => '08:00',
+                'end_time' => '11:30',
+                'sport' => 'Tênis de Mesa',
+                'title' => 'Finais — Tênis de Mesa e Xadrez',
+                'venue_name' => 'IFTO Campus Paraíso (Auditório e Biblioteca)',
+                'venue_address' => $campusAddress,
+                'venue_maps_url' => $campusMaps,
+            ],
+            [
+                'day_date' => '2026-12-04',
+                'day_label' => 'Sexta-feira',
+                'start_time' => '14:00',
+                'end_time' => '16:00',
+                'sport' => 'Geral',
+                'title' => 'Cerimônia de Encerramento e Entrega de Premiações',
+                'venue_name' => $campusName,
+                'venue_address' => $campusAddress,
+                'venue_maps_url' => $campusMaps,
+            ],
+        ];
+
+        $event->schedules()->delete();
+
+        foreach ($schedules as $schedule) {
+            EventSchedule::query()->create(array_merge($schedule, [
+                'event_id' => $event->id,
+            ]));
+        }
+
+        $event->notices()->delete();
+        EventNotice::query()->create([
+            'event_id' => $event->id,
+            'title' => 'Credenciamento e Abertura Oficial',
+            'message' => 'As delegações devem realizar o credenciamento a partir das 18h na Escola Estadual Profª Rita Andrade Santos. A cerimônia de abertura começa pontualmente às 19h.',
+            'level' => EventNotice::LEVEL_INFO,
+        ]);
+
+        // Segundo evento de demonstração (Acadêmico / Científico — JICE 2026)
+        $jice = Event::query()->updateOrCreate(
+            ['name' => 'JICE 2026 — Etapa Paraíso'],
+            [
+                'city_id' => $paraisoCity->id,
+                'city' => $paraisoCity->name,
+                'start_date' => '2026-12-08',
+                'end_date' => '2026-12-10',
+                'location_address' => $paraisoCity->campus_address,
+                'is_active' => true,
+                'campus_map_mode' => Event::CAMPUS_MAP_PARAISO,
+                'banner_image' => 'images/events/banner-jice-2026.jpg',
+            ],
+        );
+
+        // Remove cópias antigas com sufixo -JICE (agora ambos os eventos compartilham a cidade)
+        Establishment::query()->where('code', 'like', '%-JICE')->delete();
+
+        $jiceSchedules = [
+            [
+                'day_date' => '2026-12-08',
+                'day_label' => 'Terça-feira',
+                'start_time' => '18:00',
+                'end_time' => '19:00',
+                'sport' => 'Geral',
+                'title' => 'Credenciamento e Entrega de Crachás',
+                'speaker' => 'Comissão Organizadora JICE',
+                'venue_name' => 'IFTO Campus Paraíso do Tocantins',
+                'room' => 'Bloco A · Hall de Entrada',
+                'venue_address' => $campusAddress,
+                'venue_maps_url' => $campusMaps,
+            ],
+            [
+                'day_date' => '2026-12-08',
+                'day_label' => 'Terça-feira',
+                'start_time' => '19:00',
+                'end_time' => '21:00',
+                'sport' => 'Palestra',
+                'title' => 'Palestra de Abertura — Ciência, Inovação e Sustentabilidade no Tocantins',
+                'speaker' => 'Profª Dra. Conv. IFTO',
+                'venue_name' => 'IFTO Campus Paraíso do Tocantins',
+                'room' => 'Auditório (Ponto 3 do Mapa)',
+                'venue_address' => $campusAddress,
+                'venue_maps_url' => $campusMaps,
+            ],
+            [
+                'day_date' => '2026-12-09',
+                'day_label' => 'Quarta-feira',
+                'start_time' => '08:00',
+                'end_time' => '12:00',
+                'sport' => 'Oficina',
+                'title' => 'Oficina Prática de Desenvolvimento Web e APIs',
+                'speaker' => 'Equipe Sistemas de Informação',
+                'venue_name' => 'IFTO Campus Paraíso do Tocantins',
+                'room' => 'Bloco F · Laboratório de Informática 02',
+                'venue_address' => $campusAddress,
+                'venue_maps_url' => $campusMaps,
+            ],
+            [
+                'day_date' => '2026-12-09',
+                'day_label' => 'Quarta-feira',
+                'start_time' => '08:00',
+                'end_time' => '12:00',
+                'sport' => 'Minicurso',
+                'title' => 'Minicurso de Análises Químicas e Boas Práticas em Laboratório',
+                'speaker' => 'Coordenação de Química',
+                'venue_name' => 'IFTO Campus Paraíso do Tocantins',
+                'room' => 'Bloco B · Laboratórios de Química (Ponto 5)',
+                'venue_address' => $campusAddress,
+                'venue_maps_url' => $campusMaps,
+            ],
+            [
+                'day_date' => '2026-12-09',
+                'day_label' => 'Quarta-feira',
+                'start_time' => '14:00',
+                'end_time' => '18:00',
+                'sport' => 'Apresentação Oral',
+                'title' => 'Sessões de Apresentação Oral — Pesquisa e Extensão',
+                'speaker' => 'Bancas Avaliadoras JICE',
+                'venue_name' => 'IFTO Campus Paraíso do Tocantins',
+                'room' => 'Bloco E · Salas 01 a 06 (Ponto 10)',
+                'venue_address' => $campusAddress,
+                'venue_maps_url' => $campusMaps,
+            ],
+            [
+                'day_date' => '2026-12-10',
+                'day_label' => 'Quinta-feira',
+                'start_time' => '08:30',
+                'end_time' => '11:30',
+                'sport' => 'Mesa-Redonda',
+                'title' => 'Mesa-Redonda: Formação Docente e Licenciaturas na Era Digital',
+                'speaker' => 'Docentes das Licenciaturas IFTO',
+                'venue_name' => 'IFTO Campus Paraíso do Tocantins',
+                'room' => 'Auditório (Ponto 3 do Mapa)',
+                'venue_address' => $campusAddress,
+                'venue_maps_url' => $campusMaps,
+            ],
+            [
+                'day_date' => '2026-12-10',
+                'day_label' => 'Quinta-feira',
+                'start_time' => '14:00',
+                'end_time' => '16:00',
+                'sport' => 'Geral',
+                'title' => 'Encerramento e Premiação dos Melhores Trabalhos',
+                'speaker' => 'Direção-Geral e Comissão Científica',
+                'venue_name' => 'IFTO Campus Paraíso do Tocantins',
+                'room' => 'Auditório (Ponto 3 do Mapa)',
+                'venue_address' => $campusAddress,
+                'venue_maps_url' => $campusMaps,
+            ],
+        ];
+
+        $jice->schedules()->delete();
+        foreach ($jiceSchedules as $schedule) {
+            EventSchedule::query()->create(array_merge($schedule, [
+                'event_id' => $jice->id,
+            ]));
+        }
+
+        $jice->notices()->delete();
+        EventNotice::query()->create([
+            'event_id' => $jice->id,
+            'title' => 'Certificados e Lista de Presença',
+            'message' => 'Lembre-se de assinar a lista de presença em cada oficina e palestra para emissão automática do certificado no portal de eventos.',
+            'level' => EventNotice::LEVEL_INFO,
+        ]);
     }
 }

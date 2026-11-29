@@ -28,8 +28,8 @@
                 <nav class="site-nav" aria-label="Seções">
                     <a href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Início</a>
                     <a href="{{ route('events.index') }}" @if (request()->routeIs('events.index', 'events.show', 'events.guide')) aria-current="page" @endif>Eventos</a>
-                    <a href="{{ route('establishments.index') }}" @if (request()->routeIs('establishments.index', 'establishments.show')) aria-current="page" @endif>Estabelecimentos</a>
                     @if ($isAdmin)
+                        <a href="{{ route('cities.index') }}" @if (request()->routeIs('cities.*')) aria-current="page" @endif>Cidades</a>
                         <form method="post" action="{{ route('admin.logout') }}" class="site-nav-logout">
                             @csrf
                             <button type="submit">Sair</button>

@@ -18,6 +18,9 @@
     @if ($establishments->isEmpty())
         <x-empty-state message="Ainda não há estabelecimentos cadastrados." />
     @else
+        <div id="estabelecimentos-busca-vazia" class="with-space" hidden>
+            <x-empty-state message="Nenhum estabelecimento encontrado para essa busca." />
+        </div>
         @php
             $grouped = $establishments->groupBy('category');
             $opened = false;
@@ -32,14 +35,26 @@
                 }
             @endphp
             @if ($items->isNotEmpty())
-                <details class="accordion" @if ($isOpen) open @endif>
+                <details class="accordion" data-est-group @if ($isOpen) open @endif>
                     <summary>
                         <span class="accordion-title">{{ $label }}</span>
-                        <span class="accordion-count">({{ $items->count() }})</span>
+                        <span class="accordion-count" data-est-count>({{ $items->count() }})</span>
                     </summary>
                     <div class="accordion-panel">
                         @foreach ($items as $establishment)
-                            <article class="card card--{{ $establishment->category }}">
+                            @php
+                                $estSearch = \Illuminate\Support\Str::lower(\Illuminate\Support\Str::ascii(
+                                    implode(' ', array_filter([
+                                        $establishment->name,
+                                        $establishment->address,
+                                        $establishment->categoryLabel(),
+                                        $establishment->subcategory,
+                                        $establishment->code,
+                                        $establishment->event?->name,
+                                    ]))
+                                ));
+                            @endphp
+                            <article class="card card--{{ $establishment->category }}" data-est-item data-search="{{ $estSearch }}">
                                 @if ($establishment->subcategory)
                                     <p class="card-kicker">{{ $establishment->subcategory }}</p>
                                 @endif

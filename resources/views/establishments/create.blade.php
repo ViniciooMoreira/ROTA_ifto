@@ -5,6 +5,7 @@
 @section('content')
     @php
         $selectedEvent = (string) old('event_id', $establishment->event_id ?? '');
+        $selectedCity = (string) old('city_id', $establishment->city_id ?? '');
         $selectedCategory = old('category', $establishment->category ?? '');
         $selectedStatus = old('status', $establishment->status ?? \App\Models\Establishment::STATUS_ATIVO);
     @endphp
@@ -12,6 +13,18 @@
     <h1 class="mb-6 text-3xl font-semibold">Novo estabelecimento</h1>
     <form method="POST" action="{{ route('establishments.store') }}" class="max-w-2xl rounded border border-stone-200 bg-white p-5">
         @csrf
+        @if (isset($cities) && $cities->isNotEmpty())
+            <div class="mb-4">
+                <label class="block font-medium mb-1">Cidade (opcional)</label>
+                <select name="city_id" class="w-full rounded border px-3 py-2">
+                    <option value="">Sem vínculo direto de cidade</option>
+                    @foreach ($cities as $cityOption)
+                        <option value="{{ $cityOption->id }}" @selected($selectedCity === (string) $cityOption->id)>{{ $cityOption->name }}</option>
+                    @endforeach
+                </select>
+                @error('city_id') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+            </div>
+        @endif
         <div class="mb-4">
             <label class="block font-medium mb-1">Evento</label>
             <select name="event_id" class="w-full rounded border px-3 py-2">

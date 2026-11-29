@@ -3,6 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\City;
+use App\Models\Establishment;
+use App\Models\Event;
+use App\Models\EventNotice;
+use App\Models\EventSchedule;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -80,6 +85,13 @@ class AuthController extends Controller
 
     public function painel(): View
     {
-        return view('admin.painel');
+        return view('admin.painel', [
+            'citiesCount' => City::query()->count(),
+            'eventsCount' => Event::query()->count(),
+            'activeEventsCount' => Event::query()->where('is_active', true)->count(),
+            'establishmentsCount' => Establishment::query()->count(),
+            'schedulesCount' => EventSchedule::query()->count(),
+            'noticesCount' => EventNotice::query()->count(),
+        ]);
     }
 }
