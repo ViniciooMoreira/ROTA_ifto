@@ -26,9 +26,9 @@ Guia do participante para eventos do IFTO: centraliza hospedagem, alimentação,
 
 ## Sobre o projeto
 
-Em eventos do Instituto Federal do Tocantins (IFTO), participantes e equipes precisam achar rápido onde dormir, comer, se locomover e buscar ajuda na cidade. Hoje essa informação costuma ficar espalhada em mensagens, planilhas e links soltos.
+Em eventos do Instituto Federal do Tocantins (IFTO), participantes e equipes precisam achar rápido onde dormir, comer, se locomover, conhecer a cidade e buscar ajuda. Hoje essa informação costuma ficar espalhada em mensagens, planilhas e links soltos.
 
-O **Rota IFTO** concentra esses dados por evento: a pessoa abre o guia, filtra por categoria e chega ao WhatsApp ou ao mapa do lugar. Visitantes só visualizam. Quem organiza entra na área administrativa para cadastrar, editar e excluir.
+O **Rota IFTO** concentra esses dados por evento: a pessoa abre o guia (`/eventos/{evento}/guia`), filtra por categoria e chega ao WhatsApp ou ao mapa do lugar. Visitantes só visualizam. Quem organiza entra na área administrativa para cadastrar, editar e excluir.
 
 Repositório: [https://github.com/terrariaViniboy/ROTA_ifto](https://github.com/terrariaViniboy/ROTA_ifto)
 
@@ -46,36 +46,37 @@ O que já existe no código hoje (v2.4):
 **Modo claro e modo escuro**
 
 - Botão flutuante (sol/lua) no canto inferior direito alterna entre tema claro e tema escuro
-- A preferência fica salva no navegador (`localStorage` com a chave `rota-theme`)
+- A preferência fica salva no navegador (`localStorage` com a chave `rota-theme`) e persiste entre visitas
 - No modo escuro, fundos e textos usam tons de cinza (`#17191d`, `#252b33`); o verde IFTO (`#2f9e41` / `#248032`) e o vermelho de ação permanecem iguais
 - O tema é aplicado cedo no carregamento da página (`data-theme` no `<html>`) para evitar flash do tema errado
 
 **Para qualquer visitante**
 
 - **Início** — vitrine com cabeçalho oficial do IFTO e cards dos eventos ativos com foto/banner de capa, cidade, período e contagem de locais
-- **Guia do evento com abas** — navegação por **Programação**, **Mapa do Campus** e **Locais**
+- **Guia do evento (`/eventos/{evento}/guia`)** — abas **Programação**, **Mapa do Campus** e **Locais**
 - **Programação interativa (esportiva e acadêmica)** — filtros por dia, busca instantânea, categoria/modalidade, local/quadra/auditório, suporte opcional a palestrante (`speaker`) e sala (`room`), e favoritos salvos no navegador (`localStorage`)
 - **Mapa dos blocos do campus** — vista aérea numerada (blocos 1 a 10 com legenda e rota no Google Maps), imagem personalizada enviada pelo admin ou oculto por evento
 - **Mural de avisos** — comunicados informativos e alertas urgentes publicados pela coordenação no topo do guia
 - **Locais do evento** — estabelecimentos vinculados ao evento e compartilhados pela cidade, com filtro por categoria (`hospedagem`, `alimentacao`, `transporte`, `emergencia`, **`turismo`**), subcategorias, minimapa gratuito do Google Maps (`output=embed`), links de WhatsApp (`wa.me`), Instagram, Google Maps e apps locais de mobilidade (POP Move, IUBY e TiFu com Google Play e App Store)
-- **Categoria Turismo** — pontos turísticos e pontos de interesse da cidade (ex.: praças, mirantes, museus). No guia, o card de turismo usa visual próprio (faixa oliva `#71864a`), botão **Abrir Rota no Maps** e **não** exibe fotos nem mensagem de placeholder quando não há imagem
+- **Categoria Turismo** — pontos turísticos e pontos de interesse (ex.: praças, mirantes, museus). Visual próprio (faixa oliva `#71864a`), botão **Abrir Rota no Maps**; foto é **opcional** (`image_path` + crédito) e, sem imagem, **não** aparece mensagem de placeholder
 - **Busca instantânea** — funciona em tempo real tanto no guia do evento quanto na lista geral de estabelecimentos (`/establishments`)
-- **Tema claro/escuro** — alternância pelo botão flutuante; a escolha persiste entre visitas no mesmo navegador
+- **Lista de eventos (`/events`)** — visão em lista dos eventos cadastrados (a ficha rápida do evento fica em `/events/{evento}`)
 
 **Para o administrador (após login)**
 
+- **Painel (`/admin/painel`)** — atalho após o login para Eventos e Cidades
 - **CRUD de cidades e campi (`/admin/cities`)** — cadastro de cidades com endereço do campus, mapa padrão e gestão centralizada de estabelecimentos compartilhados entre eventos da mesma cidade
-- **CRUD de eventos (`/admin/events`)** — seleção de cidade, upload de banner de capa, configuração do mapa do campus e cadastro de programações iniciais
-- **CRUD de programações (`/admin/events/{event}/schedules`)** — criação, edição e exclusão de jogos, palestras, oficinas e apresentações
-- **Mural de avisos (`/admin/events/{event}/notices`)** — publicação e remoção de avisos diretamente no topo do guia
+- **CRUD de eventos** — lista pública em **`/events`**; criar em `/admin/events/create` e editar em `/admin/events/{evento}/edit` (cidade, banner, mapa do campus e programações iniciais)
+- **CRUD de programações (`/admin/events/{evento}/schedules`)** — criação, edição e exclusão de jogos, palestras, oficinas e apresentações
+- **Mural de avisos** — publicação e remoção **dentro do guia** do evento (`POST /admin/events/{evento}/notices` e `DELETE /admin/notices/{aviso}`); não há página GET exclusiva de avisos
 - **CRUD de estabelecimentos (`/admin/establishments`)** — gestão completa direto na aba **Locais** do guia ou dentro da página da cidade
-- Menu superior simplificado (**Início**, **Eventos**, **Cidades** e **Sair**) e proteção no servidor via middleware `EnsureAdmin`
+- Menu superior: visitantes veem **Início** e **Eventos**; após login aparecem também **Cidades** e **Sair**. Proteção no servidor via middleware `EnsureAdmin`
+- **Login (`/admin`)** — botão para mostrar/ocultar senha; se a sessão/CSRF expirar (HTTP 419), o usuário volta ao login com mensagem amigável
 
 **Outros**
 
-- **Seeder multi-evento (`php artisan db:seed`)** — popula a cidade **Paraíso do Tocantins - TO**, os estabelecimentos de demonstração e dois eventos completos: **JIFTO 2026** (esportivo) e **JICE 2026** (acadêmico/científico)
+- **Seeder multi-evento (`php artisan db:seed`)** — via `ParaisoDemoSeeder` (+ `TurismoParaisoSeeder`): cidade **Paraíso do Tocantins - TO**, locais de demonstração (incluindo turismo) e os eventos **JIFTO 2026 — Etapa Paraíso** (esportivo) e **JICE 2026 — Etapa Paraíso** (acadêmico/científico)
 - **Testes automatizados** — 46 testes e 273 asserções cobrindo guia público, CRUDs (eventos, estabelecimentos, cidades, programações e avisos), categoria turismo, validação e bloqueio de visitante
-- **Login admin** — em caso de sessão/CSRF expirado (HTTP 419), o visitante é redirecionado de volta ao login com mensagem amigável em vez de página de erro genérica
 
 ## Demonstração
 
@@ -108,20 +109,21 @@ Node.js: o Vite 7 exige `^20.19.0` ou `>=22.12.0` (conforme `engines` do pacote 
 ```text
 ROTA_ifto/
 ├── app/
-│   ├── Http/Controllers/   # Site público, Admin, Cities, Events, Schedules, Notices e Establishments
-│   ├── Http/Middleware/    # EnsureAdmin (verificação de sessão administrativa)
-│   └── Models/             # City, Event, EventSchedule, EventNotice, Establishment e User
-├── config/admin.php        # Lê ADMIN_USER e ADMIN_PASSWORD do .env
+│   ├── Http/Controllers/        # Home, Cities, Events, Schedules, Notices, Establishments
+│   │   └── Admin/AuthController.php
+│   ├── Http/Middleware/         # EnsureAdmin (sessão administrativa)
+│   └── Models/                  # City, Event, EventSchedule, EventNotice, Establishment e User
+├── config/admin.php             # Lê ADMIN_USER e ADMIN_PASSWORD do .env
 ├── database/
-│   ├── migrations/         # Tabelas do app (cities, events, event_schedules, event_notices, establishments)
-│   └── seeders/            # DatabaseSeeder + ParaisoDemoSeeder (JIFTO 2026, JICE 2026 e locais)
-├── public/                 # Entrada HTTP, imagens de banners e mapa do campus
+│   ├── migrations/              # Tabelas do app + suporte Laravel (sessions, cache, jobs, users)
+│   └── seeders/                 # DatabaseSeeder, ParaisoDemoSeeder, TurismoParaisoSeeder
+├── public/                      # Entrada HTTP, logo, favicon, banners e mapa do campus
 ├── resources/
-│   ├── css/                # Estilos (Tailwind + CSS do guia)
-│   ├── js/                 # Entrada Vite, abas do guia, filtro de programação, buscas e toggle de tema claro/escuro
-│   └── views/              # Telas Blade (home, events, cities, schedules, establishments e admin)
-├── routes/web.php          # Rotas públicas e /admin
-└── tests/Feature/          # Testes do guia, CRUDs, cidades, programações, avisos e proteção admin
+│   ├── css/                     # Tailwind + identidade visual + tema claro/escuro
+│   ├── js/                      # app, abas, buscas, filtro de programação, senha e tema
+│   └── views/                   # home, events (inclui guia), cities, establishments, admin
+├── routes/web.php               # Rotas públicas (/eventos/.../guia, /events) e /admin
+└── tests/Feature/               # Guia, CRUDs, turismo, validação e proteção admin
 ```
 
 ## Como rodar o projeto
@@ -256,26 +258,29 @@ Os testes usam SQLite em memória (`phpunit.xml`).
 ### Observações
 
 - `composer run setup` instala dependências, copia `.env` se faltar, gera a chave, roda `migrate --force`, instala o npm e faz `npm run build`. Ainda assim é preciso configurar o banco no `.env` **antes** do migrate, se não for o padrão esperado na sua máquina.
-- O seeder padrão (`php artisan db:seed`) executa o `ParaisoDemoSeeder`, populando a cidade **Paraíso do Tocantins - TO**, os estabelecimentos de demonstração e os eventos **JIFTO 2026** e **JICE 2026** (é idempotente e pode ser reexecutado sem duplicar registros). Ele **não** cria o login do admin — as credenciais de admin vêm exclusivamente do `.env`.
+- O seeder padrão (`php artisan db:seed`) executa o `ParaisoDemoSeeder` (que chama o `TurismoParaisoSeeder`), populando a cidade **Paraíso do Tocantins - TO**, os estabelecimentos de demonstração (incluindo turismo) e os eventos **JIFTO 2026 — Etapa Paraíso** e **JICE 2026 — Etapa Paraíso** (é idempotente e pode ser reexecutado sem duplicar registros). Ele **não** cria o login do admin — as credenciais de admin vêm exclusivamente do `.env`.
+- O `DatabaseSeeder` também cria um `User` Laravel de exemplo (`test@example.com`) para a tabela `users`; isso **não** é o login administrativo.
+- Em `APP_ENV=production`, a aplicação força URLs HTTPS (`URL::forceScheme`) e confia em proxies (`trustProxies`), o que importa em hospedagem compartilhada.
 - Não versionamos `.env` nem arquivos `*.sqlite*`.
 
 ## Como usar
 
 **Visitante**
 
-1. No **Início**, escolha um evento ativo (com banner de capa) — ou acesse **Eventos** no topo.
-2. No guia do evento, navegue entre as abas **Programação**, **Mapa do Campus** e **Locais**, filtre por dia/categoria, salve favoritos e use os atalhos de WhatsApp, Instagram, Maps e apps de mobilidade.
+1. No **Início**, escolha um evento ativo (com banner de capa) — ou acesse **Eventos** (`/events`) no topo.
+2. No guia (`/eventos/{evento}/guia`), navegue entre **Programação**, **Mapa do Campus** e **Locais**, filtre por dia/categoria (incluindo **Turismo**), salve favoritos e use os atalhos de WhatsApp, Instagram, Maps e apps de mobilidade.
+3. Use o botão flutuante sol/lua para alternar tema claro/escuro.
 
 **Administrador**
 
 1. Acesse `/admin` (não há link no menu público; digite a URL).
-2. Entre com o usuário e a senha definidos no seu `.env`.
-3. Gerencie **Cidades** (e os estabelecimentos compartilhados da cidade), **Eventos** (com banner e mapa do campus), **Programação** e **Mural de Avisos**; use **Sair** quando terminar.
+2. Entre com o usuário e a senha definidos no seu `.env` (há botão para mostrar/ocultar a senha).
+3. No painel (`/admin/painel`) ou pelo menu, gerencie **Cidades**, **Eventos** (lista em `/events`; criar/editar em `/admin/events/...`), **Programação** e o **Mural de Avisos** (no próprio guia); use **Sair** quando terminar.
 
 ## Área administrativa
 
 - Login em **`/admin`**. Depois do login, o painel fica em `/admin/painel`.
-- Criar, editar e excluir ficam sob rotas `/admin/cities/...`, `/admin/events/...`, `/admin/events/{event}/schedules`, `/admin/schedules/{schedule}`, `/admin/events/{event}/notices`, `/admin/notices/{notice}` e `/admin/establishments/...`, todas protegidas no servidor.
+- Escrita protegida: `/admin/cities/...`, `/admin/events/create|edit`, `/admin/events/{evento}/schedules`, `/admin/schedules/{programacao}`, `POST /admin/events/{evento}/notices`, `DELETE /admin/notices/{aviso}` e `/admin/establishments/...`.
 - Credenciais **somente** no `.env` (nunca no código nem no GitHub):
 
 ```env
@@ -286,6 +291,7 @@ ADMIN_PASSWORD=troque-esta-senha
 Use valores próprios no `.env` local. O `.env.example` traz apenas exemplos genéricos.
 - A sessão de admin usa o cookie de sessão do Laravel (HttpOnly) e expira conforme `SESSION_LIFETIME` (padrão 120 minutos).
 - Há limite de tentativas no login e CSRF nos formulários. A página de login tem `noindex`.
+- Sessão/CSRF expirado (HTTP 419) no login redireciona de volta para `/admin` com aviso; em outros formulários admin, a aplicação tenta voltar com mensagem de erro.
 
 ## Roadmap
 
@@ -295,9 +301,9 @@ Evolução planejada e entregas concluídas:
 - [x] Busca em tempo real no guia do evento
 - [x] Minimapa Google Maps, subcategorias, Instagram e apps locais de mobilidade
 - [x] Busca real na lista geral de estabelecimentos
-- [x] Dados de demonstração (`ParaisoDemoSeeder` via `php artisan db:seed`) com JIFTO 2026 e JICE 2026
+- [x] Dados de demonstração (`ParaisoDemoSeeder` + `TurismoParaisoSeeder`) com JIFTO/JICE 2026 — Etapa Paraíso
 - [x] Programação interativa (esportiva e acadêmica), mapa do campus configurável, mural de avisos, banners de eventos e CRUD de cidades
-- [x] Categoria **Turismo** nos locais (cor oliva `#71864a`, rota no Maps, sem fotos/placeholder)
+- [x] Categoria **Turismo** nos locais (cor oliva `#71864a`, rota no Maps, foto opcional sem placeholder)
 - [x] Identidade visual alinhada ao verde IFTO (`#2f9e41`) e vermelho de ação (`#cd191e`)
 - [x] Modo claro e modo escuro com preferência salva no navegador
 - [ ] Melhorias de acessibilidade nos formulários de cadastro e edição
