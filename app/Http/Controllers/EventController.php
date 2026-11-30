@@ -171,16 +171,20 @@ class EventController extends Controller
                 $selectedSubcategory,
                 fn ($query) => $query->where('subcategory', $selectedSubcategory),
             )
-            ->when(
-                $selectedCategory === Establishment::CATEGORY_ALIMENTACAO,
-                fn ($query) => $query->orderByRaw(
-                    'CASE WHEN subcategory = ? THEN 0 ELSE 1 END',
-                    ['App de Comida'],
-                ),
-            )
             ->orderBy('subcategory')
             ->orderBy('name')
             ->get();
+
+        if ($selectedCategory === Establishment::CATEGORY_ALIMENTACAO) {
+            $establishments = $establishments
+                ->sortBy(fn ($place): string => sprintf(
+                    '%d-%s-%s',
+                    $place->subcategory === 'App de Comida' ? 0 : 1,
+                    mb_strtolower((string) $place->subcategory),
+                    mb_strtolower((string) $place->name),
+                ))
+                ->values();
+        }
 
         $establishments->each->setRelation('event', $event);
         $schedules = $event->schedules()->get();
