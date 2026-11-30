@@ -107,7 +107,7 @@ O que já existe no código hoje (v2.4):
 | Formulário de evento | ![Novo evento](docs/img/evento-form.png) |
 | Guia do participante | ![Guia](docs/img/guia.png) |
 | Lista de estabelecimentos | ![Estabelecimentos](docs/img/estabelecimentos.png) |
-| Ficha do estabelecimento | ![Detalhe](docs/img/estabelecimento-show.png) |
+| Ficha da Serra do Estrondo | ![Serra do Estrondo](docs/img/estabelecimento-show.png) |
 
 ## Tecnologias utilizadas
 
