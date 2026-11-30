@@ -50,6 +50,8 @@ class TurismoParaisoSeeder extends Seeder
                 'Mirante',
                 'Principal cartão-postal de Paraíso do Tocantins. Possui mirantes com vista panorâmica da cidade, trilhas, escadarias e a Capela de Santa Cruz.',
                 'Serra do Estrondo, S/N, Setor Serrano I, Paraíso do Tocantins - TO',
+                'images/tourism/serra-do-estrondo.jpg',
+                'Vista panorâmica da Serra do Estrondo com a capela, o mirante e a cidade ao fundo',
             ),
             $this->place(
                 'TUR-02',
@@ -57,6 +59,8 @@ class TurismoParaisoSeeder extends Seeder
                 'Parque',
                 'Espaço de lazer e convivência, ideal para caminhadas, passeios ao ar livre, fotografias e momentos de descanso.',
                 'Rua Rio Negro, 434-480, Setor Oeste, Paraíso do Tocantins - TO',
+                'images/tourism/parque-das-aguas.jpg',
+                'Vista aérea do Parque das Águas Dona Juceneuza Lôbo Alencar, em Paraíso do Tocantins',
             ),
             $this->place(
                 'TUR-03',
@@ -64,6 +68,8 @@ class TurismoParaisoSeeder extends Seeder
                 'Natureza',
                 'Espaço de preservação ambiental e turismo ecológico, associado à região da Serra do Estrondo.',
                 'Rua Marcos de Noronha, Setor Serrano, Serra do Estrondo, Paraíso do Tocantins - TO',
+                'images/tourism/centro-vivencia-ambiental.jpg',
+                'Fachada do Centro de Vivência Ambiental Antônio Alencar Leão',
             ),
             $this->place(
                 'TUR-04',
@@ -71,6 +77,8 @@ class TurismoParaisoSeeder extends Seeder
                 'Praça',
                 'Praça tradicional da cidade e ponto de convivência e cultura. Abriga o Museu Histórico João Batista de Brito e o Palácio da Cultura.',
                 'Rua 13 de Maio, Centro, Paraíso do Tocantins - TO',
+                'images/tourism/praca-da-cultura.jpg',
+                'Vista aérea da Praça da Cultura José Ribeiro Torres com o letreiro Eu amo Paraíso',
             ),
             $this->place(
                 'TUR-05',
@@ -78,6 +86,8 @@ class TurismoParaisoSeeder extends Seeder
                 'Cultura',
                 'Espaço cultural destinado a apresentações, eventos, atividades artísticas e manifestações culturais do município.',
                 'Rua 13 de Maio, s/n, Centro, Paraíso do Tocantins - TO',
+                'images/tourism/teatro-cora-coralina.jpg',
+                'Interior do Teatro Municipal Cora Coralina durante apresentação',
             ),
             $this->place(
                 'TUR-06',
@@ -85,6 +95,8 @@ class TurismoParaisoSeeder extends Seeder
                 'Feira',
                 'Espaço tradicional para conhecer a cultura e a gastronomia regional, encontrar produtos locais e experimentar comidas típicas.',
                 'Avenida Bernardo Sayão, 1301-1353, Centro, Paraíso do Tocantins - TO',
+                'images/tourism/feira-coberta.jpg',
+                'Fachada da Feira Coberta Joaquim Júlio Peixoto em reforma',
             ),
             $this->place(
                 'TUR-07',
@@ -92,6 +104,8 @@ class TurismoParaisoSeeder extends Seeder
                 'Lazer',
                 'Opção de lazer e diversão para famílias e amigos, com estrutura de parque aquático e piscinas.',
                 'Avenida Abraão José Mendes, 1150, Setor Serrano, Paraíso do Tocantins - TO',
+                'images/tourism/solar-acqua-park.jpg',
+                'Área de piscinas do Solar Acqua Park em Paraíso do Tocantins',
             ),
         ];
     }
