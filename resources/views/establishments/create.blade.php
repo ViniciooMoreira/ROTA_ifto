@@ -11,7 +11,7 @@
     @endphp
 
     <h1 class="mb-6 text-3xl font-semibold">Novo estabelecimento</h1>
-    <form method="POST" action="{{ route('establishments.store') }}" class="max-w-2xl rounded border border-stone-200 bg-white p-5">
+    <form method="POST" action="{{ route('establishments.store') }}" enctype="multipart/form-data" class="max-w-2xl rounded border border-stone-200 bg-white p-5">
         @csrf
         @if (isset($cities) && $cities->isNotEmpty())
             <div class="mb-4">
@@ -113,6 +113,26 @@
             <label class="block font-medium mb-1">Link App Store — iOS (opcional, para apps de transporte)</label>
             <input type="url" name="ios_app_url" value="{{ old('ios_app_url', $establishment->ios_app_url ?? '') }}" class="w-full rounded border px-3 py-2">
             @error('ios_app_url') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+        </div>
+        <div class="mb-4">
+            <label class="block font-medium mb-1">Descrição curta (opcional, usada em Turismo)</label>
+            <textarea name="description" rows="3" class="w-full rounded border px-3 py-2">{{ old('description', $establishment->description ?? '') }}</textarea>
+            @error('description') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+        </div>
+        <div class="mb-4">
+            <label class="block font-medium mb-1">Fotografia (opcional, usada em Turismo)</label>
+            <input type="file" name="image" accept="image/*" class="w-full rounded border px-3 py-2">
+            @error('image') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+        </div>
+        <div class="mb-4">
+            <label class="block font-medium mb-1">Texto alternativo da fotografia</label>
+            <input type="text" name="image_alt" value="{{ old('image_alt', $establishment->image_alt ?? '') }}" class="w-full rounded border px-3 py-2">
+            @error('image_alt') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+        </div>
+        <div class="mb-4">
+            <label class="block font-medium mb-1">Crédito da fotografia</label>
+            <input type="text" name="image_credit" value="{{ old('image_credit', $establishment->image_credit ?? '') }}" class="w-full rounded border px-3 py-2">
+            @error('image_credit') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
         </div>
         <button type="submit" class="button">Salvar</button>
     </form>

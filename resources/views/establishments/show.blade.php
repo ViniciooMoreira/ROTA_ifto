@@ -3,15 +3,20 @@
 @section('title', $establishment->name.' — Rota IFTO')
 
 @section('content')
-    <p>
-        <a href="{{ route('events.guide', $establishment->event) }}" class="text-link">Voltar ao guia de {{ $establishment->event->name }}</a>
-    </p>
-
-    <article class="card card--{{ $establishment->category }} with-space">
+    <article class="card card--detail card--{{ $establishment->category }} with-space">
+        <a
+            href="{{ route('events.guide', $establishment->event) }}"
+            class="card-close"
+            aria-label="Voltar ao guia de {{ $establishment->event->name }}"
+        ><span aria-hidden="true">&times;</span></a>
+        @include('establishments.partials.tourism-media', ['establishment' => $establishment])
         <p class="card-kicker">
             {{ $establishment->categoryLabel() }}@if ($establishment->subcategory) · {{ $establishment->subcategory }}@endif
         </p>
         <h1 class="page-title">{{ $establishment->name }}</h1>
+        @if ($establishment->isTourism() && filled($establishment->description))
+            <p class="tourism-description">{{ $establishment->description }}</p>
+        @endif
         <p class="muted">Código {{ $establishment->code }} · {{ $establishment->statusLabel() }}</p>
 
         @if ($establishment->category === \App\Models\Establishment::CATEGORY_HOSPEDAGEM)
@@ -21,7 +26,12 @@
         <dl class="meta">
             <div>
                 <dt>Endereço</dt>
-                <dd>{{ $establishment->address }}</dd>
+                <dd class="{{ $establishment->isTourism() ? 'tourism-address' : '' }}">
+                    @if ($establishment->isTourism())
+                        <x-map-pin-icon />
+                    @endif
+                    {{ $establishment->address }}
+                </dd>
             </div>
             <div>
                 <dt>Evento</dt>

@@ -1,6 +1,6 @@
 # Rota IFTO
 
-Guia do participante para eventos do IFTO: centraliza hospedagem, alimentação, transporte e pontos de emergência da cidade em um só lugar.
+Guia do participante para eventos do IFTO: centraliza hospedagem, alimentação, transporte, turismo e pontos de emergência da cidade em um só lugar.
 
 [![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white)](https://laravel.com)
@@ -34,7 +34,14 @@ Repositório: [https://github.com/terrariaViniboy/ROTA_ifto](https://github.com/
 
 ## Funcionalidades
 
-O que já existe no código hoje (v2.2):
+O que já existe no código hoje (v2.3):
+
+**Identidade visual (cores)**
+
+- Verde IFTO principal: `#2f9e41` (hover/escuro: `#248032`)
+- Vermelho de botões/ação: `#cd191e` (hover: `#a01418`)
+- Fundo claro: `#f7faf6` · superfície: `#ffffff` · texto: `#1f2420`
+- Categorias de locais: hospedagem `#587594`, alimentação `#c58a43`, transporte `#287d72`, emergência `#b5474b`, **turismo `#71864a`** (verde-oliva)
 
 **Para qualquer visitante**
 
@@ -43,7 +50,8 @@ O que já existe no código hoje (v2.2):
 - **Programação interativa (esportiva e acadêmica)** — filtros por dia, busca instantânea, categoria/modalidade, local/quadra/auditório, suporte opcional a palestrante (`speaker`) e sala (`room`), e favoritos salvos no navegador (`localStorage`)
 - **Mapa dos blocos do campus** — vista aérea numerada (blocos 1 a 10 com legenda e rota no Google Maps), imagem personalizada enviada pelo admin ou oculto por evento
 - **Mural de avisos** — comunicados informativos e alertas urgentes publicados pela coordenação no topo do guia
-- **Locais do evento** — estabelecimentos vinculados ao evento e compartilhados pela cidade, com filtro por categoria (`hospedagem`, `alimentacao`, `transporte`, `emergencia`), subcategorias, minimapa gratuito do Google Maps (`output=embed`), links de WhatsApp (`wa.me`), Instagram, Google Maps e apps locais de mobilidade (POP Move, IUBY e TiFu com Google Play e App Store)
+- **Locais do evento** — estabelecimentos vinculados ao evento e compartilhados pela cidade, com filtro por categoria (`hospedagem`, `alimentacao`, `transporte`, `emergencia`, **`turismo`**), subcategorias, minimapa gratuito do Google Maps (`output=embed`), links de WhatsApp (`wa.me`), Instagram, Google Maps e apps locais de mobilidade (POP Move, IUBY e TiFu com Google Play e App Store)
+- **Categoria Turismo** — pontos turísticos e pontos de interesse da cidade (ex.: praças, mirantes, museus). No guia, o card de turismo usa visual próprio (faixa oliva `#71864a`), botão **Abrir Rota no Maps** e **não** exibe fotos nem mensagem de placeholder quando não há imagem
 - **Busca instantânea** — funciona em tempo real tanto no guia do evento quanto na lista geral de estabelecimentos (`/establishments`)
 
 **Para o administrador (após login)**
@@ -58,7 +66,8 @@ O que já existe no código hoje (v2.2):
 **Outros**
 
 - **Seeder multi-evento (`php artisan db:seed`)** — popula a cidade **Paraíso do Tocantins - TO**, os estabelecimentos de demonstração e dois eventos completos: **JIFTO 2026** (esportivo) e **JICE 2026** (acadêmico/científico)
-- **Testes automatizados** — 44 testes e 255 asserções cobrindo guia público, CRUDs (eventos, estabelecimentos, cidades, programações e avisos), validação e bloqueio de visitante
+- **Testes automatizados** — 46 testes e 273 asserções cobrindo guia público, CRUDs (eventos, estabelecimentos, cidades, programações e avisos), categoria turismo, validação e bloqueio de visitante
+- **Login admin** — em caso de sessão/CSRF expirado (HTTP 419), o visitante é redirecionado de volta ao login com mensagem amigável em vez de página de erro genérica
 
 ## Demonstração
 
@@ -280,6 +289,8 @@ Evolução planejada e entregas concluídas:
 - [x] Busca real na lista geral de estabelecimentos
 - [x] Dados de demonstração (`ParaisoDemoSeeder` via `php artisan db:seed`) com JIFTO 2026 e JICE 2026
 - [x] Programação interativa (esportiva e acadêmica), mapa do campus configurável, mural de avisos, banners de eventos e CRUD de cidades
+- [x] Categoria **Turismo** nos locais (cor oliva `#71864a`, rota no Maps, sem fotos/placeholder)
+- [x] Identidade visual alinhada ao verde IFTO (`#2f9e41`) e vermelho de ação (`#cd191e`)
 - [ ] Melhorias de acessibilidade nos formulários de cadastro e edição
 - [ ] Sistema de avaliações/comentários e suporte offline (PWA)
 

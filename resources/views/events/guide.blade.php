@@ -11,10 +11,6 @@
             : 'programacao';
     @endphp
 
-    <p>
-        <a href="{{ route('home') }}" class="text-link">Início</a>
-    </p>
-
     <header class="card card--evento with-space">
         @if ($event->bannerImageUrl())
             <div class="guide-hero-banner">
@@ -393,6 +389,7 @@
                                 $establishment->address,
                                 $establishment->categoryLabel(),
                                 $establishment->subcategory,
+                                $establishment->description,
                                 $establishment->code,
                                 $establishment->statusLabel(),
                             ]))
@@ -403,14 +400,23 @@
                         data-guia-item
                         data-search="{{ $busca }}"
                     >
-                        <div>
+                        @include('establishments.partials.tourism-media', ['establishment' => $establishment])
+                        <div class="{{ $establishment->isTourism() ? 'tourism-body' : '' }}">
                             <p class="card-kicker">
                                 {{ $establishment->categoryLabel() }}@if ($establishment->subcategory) · {{ $establishment->subcategory }}@endif
                             </p>
                             <h2 class="card-title">
                                 <a href="{{ route('establishments.show', $establishment) }}">{{ $establishment->name }}</a>
                             </h2>
-                            <p class="muted">{{ $establishment->address }}</p>
+                            @if ($establishment->isTourism() && filled($establishment->description))
+                                <p class="tourism-description">{{ $establishment->description }}</p>
+                            @endif
+                            <p class="muted {{ $establishment->isTourism() ? 'tourism-address' : '' }}">
+                                @if ($establishment->isTourism())
+                                    <x-map-pin-icon />
+                                @endif
+                                {{ $establishment->address }}
+                            </p>
                         </div>
                         <p class="badge">{{ $establishment->statusLabel() }}</p>
 

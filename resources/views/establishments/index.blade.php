@@ -49,20 +49,32 @@
                                         $establishment->address,
                                         $establishment->categoryLabel(),
                                         $establishment->subcategory,
+                                        $establishment->description,
                                         $establishment->code,
                                         $establishment->event?->name,
                                     ]))
                                 ));
                             @endphp
                             <article class="card card--{{ $establishment->category }}" data-est-item data-search="{{ $estSearch }}">
-                                @if ($establishment->subcategory)
-                                    <p class="card-kicker">{{ $establishment->subcategory }}</p>
+                                @include('establishments.partials.tourism-media', ['establishment' => $establishment])
+                                @if ($establishment->subcategory || $establishment->isTourism())
+                                    <p class="card-kicker">
+                                        {{ $establishment->isTourism() ? $establishment->categoryLabel().($establishment->subcategory ? ' · '.$establishment->subcategory : '') : $establishment->subcategory }}
+                                    </p>
                                 @endif
                                 <h2 class="card-title">
                                     <a href="{{ route('establishments.show', $establishment) }}">{{ $establishment->name }}</a>
                                 </h2>
+                                @if ($establishment->isTourism() && filled($establishment->description))
+                                    <p class="tourism-description">{{ $establishment->description }}</p>
+                                @endif
                                 <p class="muted">{{ $establishment->event->name }}</p>
-                                <p class="muted">{{ $establishment->address }}</p>
+                                <p class="muted {{ $establishment->isTourism() ? 'tourism-address' : '' }}">
+                                    @if ($establishment->isTourism())
+                                        <x-map-pin-icon />
+                                    @endif
+                                    {{ $establishment->address }}
+                                </p>
                                 @if ($establishment->category === \App\Models\Establishment::CATEGORY_HOSPEDAGEM)
                                     <p class="badge">{{ $establishment->group_capacity }} vagas</p>
                                 @endif

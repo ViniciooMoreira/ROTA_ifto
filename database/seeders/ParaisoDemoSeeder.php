@@ -1424,5 +1424,7 @@ class ParaisoDemoSeeder extends Seeder
             'message' => 'Lembre-se de assinar a lista de presença em cada oficina e palestra para emissão automática do certificado no portal de eventos.',
             'level' => EventNotice::LEVEL_INFO,
         ]);
+
+        $this->call(TurismoParaisoSeeder::class);
     }
 }

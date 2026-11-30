@@ -8,6 +8,7 @@ use App\Models\Event;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -59,6 +60,7 @@ class EstablishmentController extends Controller
         if (empty($data['city_id']) && ! empty($data['event_id'])) {
             $data['city_id'] = Event::query()->whereKey($data['event_id'])->value('city_id');
         }
+        $data = $this->storeTourismImage($request, $data);
 
         $establishment = Establishment::query()->create($data);
 
@@ -91,6 +93,7 @@ class EstablishmentController extends Controller
         if (empty($data['city_id']) && ! empty($data['event_id'])) {
             $data['city_id'] = Event::query()->whereKey($data['event_id'])->value('city_id');
         }
+        $data = $this->storeTourismImage($request, $data, $establishment);
 
         $establishment->update($data);
 
@@ -125,16 +128,25 @@ class EstablishmentController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'address' => ['required', 'string', 'max:255'],
             'code' => ['required', 'string', 'max:255', $code],
-            'category' => ['required', 'in:hospedagem,alimentacao,transporte,emergencia'],
+            'category' => ['required', 'in:'.implode(',', Establishment::CATEGORIES)],
             'subcategory' => ['nullable', 'string', 'max:80'],
             'status' => ['required', 'in:ativo,lotado,inativo'],
-            'group_capacity' => ['required', 'integer', 'min:1'],
+            'group_capacity' => [
+                'nullable',
+                'integer',
+                'min:1',
+                Rule::requiredIf(fn () => $request->input('category') !== Establishment::CATEGORY_TURISMO),
+            ],
             'price_range' => ['nullable', 'string', 'max:255'],
             'phone_whatsapp' => ['nullable', 'string', 'max:30'],
             'maps_url' => ['nullable', 'url', 'max:2048'],
             'instagram_url' => ['nullable', 'string', 'max:255'],
             'android_app_url' => ['nullable', 'url', 'max:2048'],
             'ios_app_url' => ['nullable', 'url', 'max:2048'],
+            'description' => ['nullable', 'string', 'max:600'],
+            'image' => ['nullable', 'image', 'max:4096'],
+            'image_alt' => ['nullable', 'string', 'max:255'],
+            'image_credit' => ['nullable', 'string', 'max:255'],
         ], [
             'group_capacity.min' => 'A capacidade do grupo deve ser um inteiro positivo.',
             'code.unique' => 'Este código já está em uso.',
@@ -153,7 +165,40 @@ class EstablishmentController extends Controller
             'instagram_url' => 'Instagram',
             'android_app_url' => 'link do Google Play',
             'ios_app_url' => 'link da App Store',
+            'description' => 'descrição',
+            'image' => 'fotografia',
+            'image_alt' => 'texto alternativo da fotografia',
+            'image_credit' => 'crédito da fotografia',
         ]);
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    private function storeTourismImage(Request $request, array $data, ?Establishment $establishment = null): array
+    {
+        unset($data['image']);
+
+        if (($data['category'] ?? null) !== Establishment::CATEGORY_TURISMO || ! $request->hasFile('image')) {
+            return $data;
+        }
+
+        $file = $request->file('image');
+        $directory = public_path('images/turismo');
+        if (! is_dir($directory)) {
+            mkdir($directory, 0755, true);
+        }
+
+        $filename = 'turismo-'.Str::lower(Str::random(12)).'.'.strtolower($file->getClientOriginalExtension() ?: 'jpg');
+        $file->move($directory, $filename);
+        $data['image_path'] = 'images/turismo/'.$filename;
+
+        if (blank($data['image_alt'] ?? null)) {
+            $data['image_alt'] = 'Fotografia de '.($data['name'] ?? $establishment?->name ?? 'ponto turístico');
+        }
+
+        return $data;
     }
 
     /**

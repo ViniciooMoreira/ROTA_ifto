@@ -45,13 +45,24 @@
                     <div class="accordion-panel">
                         @foreach ($items as $establishment)
                             <article class="card card--{{ $establishment->category }}">
-                                @if ($establishment->subcategory)
-                                    <p class="card-kicker">{{ $establishment->subcategory }}</p>
+                                @include('establishments.partials.tourism-media', ['establishment' => $establishment])
+                                @if ($establishment->subcategory || $establishment->isTourism())
+                                    <p class="card-kicker">
+                                        {{ $establishment->isTourism() ? $establishment->categoryLabel().($establishment->subcategory ? ' · '.$establishment->subcategory : '') : $establishment->subcategory }}
+                                    </p>
                                 @endif
                                 <h3 class="card-title">
                                     <a href="{{ route('establishments.show', $establishment) }}">{{ $establishment->name }}</a>
                                 </h3>
-                                <p class="muted">{{ $establishment->address }}</p>
+                                @if ($establishment->isTourism() && filled($establishment->description))
+                                    <p class="tourism-description">{{ $establishment->description }}</p>
+                                @endif
+                                <p class="muted {{ $establishment->isTourism() ? 'tourism-address' : '' }}">
+                                    @if ($establishment->isTourism())
+                                        <x-map-pin-icon />
+                                    @endif
+                                    {{ $establishment->address }}
+                                </p>
                                 <p class="badge">{{ $establishment->statusLabel() }}</p>
                                 <div class="card-actions">
                                     <a href="{{ route('establishments.edit', $establishment) }}" class="button button--outline">Editar</a>

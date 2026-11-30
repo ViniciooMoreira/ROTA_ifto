@@ -16,23 +16,25 @@
   Cards, botões e formulários entram nas próximas etapas.
 */
 :root {
-    --color-ifto-green: #3fa14c;
-    --color-ifto-green-dark: #2d7a38;
-    --color-ifto-red: #cf3034;
-    --color-button: #902124;
-    --color-button-deep: #6e191c;
+    --color-ifto-green: #2f9e41;
+    --color-ifto-green-dark: #248032;
+    --color-ifto-red: #cd191e;
+    --color-button: #cd191e;
+    --color-button-deep: #a01418;
 
-    --color-rose: #3fa14c;
-    --color-rose-deep: #2d7a38;
+    --color-rose: #2f9e41;
+    --color-rose-deep: #248032;
     --color-beige: #f3f6f1;
     --color-beige-deep: #dce6d9;
-    --color-teal: #3fa14c;
-    --color-teal-deep: #2d7a38;
-    --color-indigo: #2f6b3a;
+    --color-teal: #2f9e41;
+    --color-teal-deep: #248032;
+    --color-indigo: #2f9e41;
 
-    --color-category-green: #3fa14c;
-    --color-category-mustard: #b8860b;
-    --color-category-brown: #8c5a3c;
+    --color-category-hospedagem: #587594;
+    --color-category-alimentacao: #c58a43;
+    --color-category-transporte: #287d72;
+    --color-category-emergencia: #b5474b;
+    --color-category-turismo: #71864a;
 
     --color-text: #1f2420;
     --color-text-muted: #4f5a52;
@@ -49,7 +51,7 @@
     --radius-pill: 999px;
 
     --shadow-soft: 0 8px 24px rgb(31 36 32 / 8%);
-    --shadow-button: 0 6px 16px rgb(144 33 36 / 35%);
+    --shadow-button: 0 6px 16px rgb(205 25 30 / 35%);
 
     --space-2xs: 0.25rem;
     --space-xs: 0.5rem;
@@ -62,8 +64,9 @@
     --leading-title: 1.15;
     --leading-text: 1.6;
 
-    --focus-ring: 0 0 0 3px rgb(63 161 76 / 45%);
+    --focus-ring: 0 0 0 3px rgb(47 158 65 / 45%);
 }
+
 
 *,
 *::before,
@@ -159,8 +162,10 @@ svg {
     position: relative;
     z-index: 1;
     display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
     width: min(64rem, calc(100% - 2rem));
     margin-inline: auto;
     padding: var(--space-md) 0 var(--space-lg);
@@ -173,6 +178,7 @@ svg {
 
 .brand {
     display: flex;
+    flex: none;
     align-items: center;
     gap: 0.75rem;
     min-height: 2.75rem;
@@ -193,8 +199,10 @@ svg {
 
 .site-nav {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
     gap: 0.5rem;
+    margin-left: auto;
 }
 
 .site-nav a,
@@ -205,7 +213,7 @@ svg {
     padding: 0.4rem 1rem;
     border: 0;
     border-radius: var(--radius-pill);
-    background: rgb(255 255 255 / 94%);
+    background: var(--color-nav-pill, rgb(255 255 255 / 94%));
     color: var(--color-text);
     font-family: var(--font-ui);
     font-size: 1rem;
@@ -325,13 +333,13 @@ svg {
 }
 
 .button--outline:hover {
-    background: rgb(45 122 56 / 12%);
+    background: rgb(36 128 50 / 12%);
     border-color: var(--color-ifto-green-dark);
-    color: #1f5c28;
+    color: var(--color-ifto-green-dark);
 }
 
 .button--danger {
-    background: rgb(144 33 36 / 12%);
+    background: rgb(205 25 30 / 12%);
     color: var(--color-button);
     border-color: var(--color-button);
     box-shadow: none;
@@ -462,11 +470,55 @@ svg {
     box-shadow: var(--focus-ring);
 }
 
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 3.25rem;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.35rem;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.password-toggle:hover,
+.password-toggle:focus-visible {
+    color: var(--color-text);
+    background: var(--color-beige);
+    outline: none;
+}
+
+.password-toggle .icon-eye-off {
+    display: none;
+}
+
+.password-toggle[aria-pressed="true"] .icon-eye {
+    display: none;
+}
+
+.password-toggle[aria-pressed="true"] .icon-eye-off {
+    display: block;
+}
+
 .form-error {
     margin: 0;
     padding: 0.75rem 1rem;
     border-radius: var(--radius-control);
-    background: rgb(144 33 36 / 10%);
+    background: rgb(205 25 30 / 10%);
     color: var(--color-button);
     font-weight: 600;
 }
@@ -526,19 +578,182 @@ svg {
 }
 
 .card--hospedagem::before {
-    background: var(--color-category-brown);
+    background: var(--color-category-hospedagem);
 }
 
 .card--alimentacao::before {
-    background: var(--color-category-mustard);
+    background: var(--color-category-alimentacao);
 }
 
 .card--transporte::before {
-    background: var(--color-category-green);
+    background: var(--color-category-transporte);
 }
 
 .card--emergencia::before {
-    background: var(--color-ifto-red);
+    background: var(--color-category-emergencia);
+}
+
+.card--hospedagem .card-kicker {
+    color: var(--color-category-hospedagem);
+}
+
+.card--alimentacao .card-kicker {
+    color: var(--color-category-alimentacao);
+}
+
+.card--transporte .card-kicker {
+    color: var(--color-category-transporte);
+}
+
+.card--emergencia .card-kicker {
+    color: var(--color-category-emergencia);
+}
+
+.card--turismo::before {
+    background: var(--color-category-turismo);
+}
+
+.card--turismo .card-kicker {
+    color: var(--color-category-turismo);
+}
+
+.card--turismo {
+    padding: 0 0 1.15rem;
+}
+
+.card--detail:not(.card--turismo) {
+    padding-right: 3.2rem;
+}
+
+.card-close {
+    position: absolute;
+    top: 0.65rem;
+    right: 0.7rem;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background: rgb(255 255 255 / 94%);
+    color: var(--color-text);
+    font-family: var(--font-ui);
+    font-size: 1.45rem;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.card-close:hover {
+    background: var(--color-beige);
+    color: var(--color-button);
+}
+
+.tourism-media {
+    margin: 0;
+}
+
+.tourism-photo,
+.tourism-placeholder {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    background: #e7eef2;
+}
+
+.tourism-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 1.25rem;
+    text-align: center;
+    color: var(--color-category-turismo);
+}
+
+.tourism-placeholder-title,
+.tourism-placeholder-note,
+.tourism-credit,
+.tourism-description {
+    margin: 0;
+}
+
+.tourism-placeholder-title {
+    color: var(--color-text);
+    font-family: var(--font-title);
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.tourism-placeholder-note {
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+}
+
+.tourism-credit {
+    margin: 0;
+    padding: 0.45rem 1.15rem 0.55rem 1.35rem;
+    background: #f3f6f4;
+    border-bottom: 1px solid #d9e4dc;
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    line-height: 1.35;
+}
+
+.tourism-icon {
+    flex: none;
+}
+
+.tourism-body {
+    padding: 1rem 1.15rem 0 1.35rem;
+}
+
+.tourism-description {
+    margin-top: 0.45rem;
+    color: var(--color-text);
+    font-size: 0.98rem;
+    line-height: 1.45;
+}
+
+.card-list .tourism-description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+}
+
+.tourism-address {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.35rem;
+}
+
+.card--turismo > .badge,
+.card--turismo > .card-actions,
+.card--turismo > .map-embed,
+.card--turismo > .meta,
+.card--turismo > .muted,
+.card--turismo > .card-kicker,
+.card--turismo > .card-title,
+.card--turismo > .page-title,
+.card--turismo > .tourism-description {
+    margin-left: 1.15rem;
+    margin-right: 1.15rem;
+}
+
+.card--turismo > .card-kicker,
+.card--turismo > .card-title,
+.card--turismo > .page-title {
+    margin-left: 1.35rem;
+}
+
+.card--turismo > .card-kicker,
+.card--turismo > .page-title {
+    margin-top: 1rem;
 }
 
 .card-kicker,
@@ -865,8 +1080,8 @@ svg {
 }
 
 .schedule-day-card[aria-pressed="true"] {
-    border-color: var(--color-ifto-green-dark, #2D7A38);
-    background: var(--color-ifto-green-dark, #2D7A38);
+    border-color: var(--color-ifto-green-dark, #248032);
+    background: var(--color-ifto-green-dark, #248032);
     color: #fff;
 }
 
@@ -879,14 +1094,14 @@ svg {
 }
 
 .schedule-section .pill[aria-pressed="true"] {
-    background: var(--color-ifto-green-dark, #2D7A38);
-    border-color: var(--color-ifto-green-dark, #2D7A38);
+    background: var(--color-ifto-green-dark, #248032);
+    border-color: var(--color-ifto-green-dark, #248032);
     color: #fff;
 }
 
 .schedule-fav-pill[aria-pressed="true"] {
-    background: var(--color-button, #902124);
-    border-color: var(--color-button, #902124);
+    background: var(--color-button, #cd191e);
+    border-color: var(--color-button, #cd191e);
     color: #fff;
 }
 
@@ -931,7 +1146,7 @@ svg {
     gap: 0.45rem;
     padding: 0.95rem 1.05rem;
     border: 1px solid var(--color-border, #d8e2dc);
-    border-left: 4px solid var(--color-ifto-green, #3FA14C);
+    border-left: 4px solid var(--color-ifto-green, #2f9e41);
     border-radius: 0.85rem;
     background: var(--color-background, #F7FAF6);
 }
@@ -980,11 +1195,11 @@ svg {
     display: inline-flex;
     align-items: center;
     padding: 0.18rem 0.6rem;
-    border: 1.5px solid var(--color-ifto-green-dark, #2D7A38);
+    border: 1.5px solid var(--color-ifto-green-dark, #248032);
     border-radius: 999px;
     font-size: 0.78rem;
     font-weight: 700;
-    color: var(--color-ifto-green-dark, #2D7A38);
+    color: var(--color-ifto-green-dark, #248032);
     background: #fff;
 }
 
@@ -1027,7 +1242,7 @@ svg {
 }
 
 .guide-tab[aria-selected="true"] {
-    background: var(--color-button, #902124);
+    background: var(--color-button, #cd191e);
     color: #fff;
 }
 
@@ -1054,12 +1269,12 @@ svg {
     padding: 0.85rem 1rem;
     border-radius: 0.75rem;
     border: 1px solid var(--color-border, #d8e2dc);
-    border-left: 4px solid var(--color-ifto-green, #3FA14C);
+    border-left: 4px solid var(--color-ifto-green, #2f9e41);
     background: var(--color-background, #F7FAF6);
 }
 
 .notice-item--alerta {
-    border-left-color: var(--color-ifto-red, #CF3034);
+    border-left-color: var(--color-ifto-red, #cd191e);
     background: #fef5f5;
 }
 
@@ -1091,13 +1306,13 @@ svg {
     font-family: var(--font-title);
     font-size: 2rem;
     font-weight: 800;
-    color: var(--color-ifto-green-dark, #2D7A38);
+    color: var(--color-ifto-green-dark, #248032);
 }
 
 .home-hero {
     padding: 1.5rem 1.4rem;
     border-radius: var(--radius-card, 0.9rem);
-    background: linear-gradient(135deg, #2D7A38 0%, #3FA14C 100%);
+    background: linear-gradient(135deg, #248032 0%, #2f9e41 100%);
     color: #fff;
     box-shadow: var(--shadow-soft);
 }
@@ -1174,7 +1389,7 @@ svg {
     width: 100%;
     height: 100%;
     padding: 1rem;
-    background: linear-gradient(135deg, #2D7A38, #3FA14C);
+    background: linear-gradient(135deg, #248032, #2f9e41);
     color: #fff;
     font-family: var(--font-title);
     font-size: 1.15rem;
@@ -1219,11 +1434,20 @@ svg {
     object-fit: cover;
 }
 
+@media (max-width: 30rem) {
+    .site-nav {
+        gap: 0.35rem;
+    }
+
+    .site-nav a,
+    .site-nav-logout button {
+        padding-inline: 0.75rem;
+        font-size: 0.95rem;
+    }
+}
+
 @media (min-width: 48rem) {
     .site-header-inner {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
         padding-top: var(--space-lg);
     }
 

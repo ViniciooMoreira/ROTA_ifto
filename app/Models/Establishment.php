@@ -15,6 +15,8 @@ class Establishment extends Model
 
     public const CATEGORY_EMERGENCIA = 'emergencia';
 
+    public const CATEGORY_TURISMO = 'turismo';
+
     /**
      * @var list<string>
      */
@@ -23,6 +25,7 @@ class Establishment extends Model
         self::CATEGORY_ALIMENTACAO,
         self::CATEGORY_TRANSPORTE,
         self::CATEGORY_EMERGENCIA,
+        self::CATEGORY_TURISMO,
     ];
 
     public const STATUS_ATIVO = 'ativo';
@@ -58,6 +61,10 @@ class Establishment extends Model
         'android_app_url',
         'ios_app_url',
         'address',
+        'description',
+        'image_path',
+        'image_alt',
+        'image_credit',
         'status',
     ];
 
@@ -91,6 +98,7 @@ class Establishment extends Model
             self::CATEGORY_ALIMENTACAO => 'Alimentação',
             self::CATEGORY_TRANSPORTE => 'Transporte',
             self::CATEGORY_EMERGENCIA => 'Emergência',
+            self::CATEGORY_TURISMO => 'Turismo',
         ];
     }
 
@@ -109,6 +117,15 @@ class Establishment extends Model
     public function categoryLabel(): string
     {
         return self::categoryOptions()[$this->category] ?? $this->category;
+    }
+
+    public function hasTourismPhoto(): bool
+    {
+        if (! is_string($this->image_path) || trim($this->image_path) === '') {
+            return false;
+        }
+
+        return (bool) preg_match('/\.(jpe?g|png|webp|gif)$/i', $this->image_path);
     }
 
     public function statusLabel(): string
@@ -214,6 +231,11 @@ class Establishment extends Model
         return $segment !== '' ? '@'.$segment : null;
     }
 
+    public function isTourism(): bool
+    {
+        return $this->category === self::CATEGORY_TURISMO;
+    }
+
     public function isMobilityApp(): bool
     {
         return filled($this->android_app_url) || filled($this->ios_app_url);
@@ -239,6 +261,13 @@ class Establishment extends Model
             'Hospital 24h',
             'Unidade de Saúde',
             'Farmácia',
+            'Mirante',
+            'Parque',
+            'Natureza',
+            'Praça',
+            'Cultura',
+            'Feira',
+            'Lazer',
         ];
     }
 }
