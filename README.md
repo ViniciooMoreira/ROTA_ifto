@@ -15,7 +15,6 @@ Guia do participante para eventos do IFTO: centraliza hospedagem, alimentação,
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Status](https://img.shields.io/badge/status-prot%C3%B3tipo%20funcional-0B6B3A)](https://github.com/terrariaViniboy/ROTA_ifto)
 
-📄 **[Documentação do projeto](docs/Documentacao-Rota-IFTO.pdf)** — PDF com a descrição completa do Rota IFTO.
 
 ## Índice
 
