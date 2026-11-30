@@ -252,6 +252,7 @@ class Establishment extends Model
             'Hamburgueria',
             'Açaiteria',
             'Sorveteria',
+            'App de Comida',
             'Hotel',
             'Pousada',
             'App de Mobilidade',

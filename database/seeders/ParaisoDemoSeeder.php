@@ -162,7 +162,7 @@ class ParaisoDemoSeeder extends Seeder
                 'status' => Establishment::STATUS_ATIVO,
             ],
 
-            // ALIMENTAÇÃO (11 — Restaurantes, Pizzaria, Hamburgueria, Açaiteria, Sorveteria)
+            // ALIMENTAÇÃO (restaurantes + App de Comida)
             [
                 'code' => 'ALIM-01',
                 'name' => 'Texas Grill',
@@ -506,6 +506,36 @@ class ParaisoDemoSeeder extends Seeder
                 'android_app_url' => null,
                 'ios_app_url' => null,
                 'address' => 'TO-080, Paraíso do Tocantins - TO',
+                'status' => Establishment::STATUS_ATIVO,
+            ],
+            [
+                'code' => 'ALIM-APP-01',
+                'name' => 'iFood',
+                'category' => Establishment::CATEGORY_ALIMENTACAO,
+                'subcategory' => 'App de Comida',
+                'group_capacity' => 1,
+                'price_range' => 'Delivery por aplicativo em Paraíso do Tocantins',
+                'phone_whatsapp' => null,
+                'maps_url' => null,
+                'instagram_url' => null,
+                'android_app_url' => 'https://play.google.com/store/apps/details?id=br.com.brainweb.ifood',
+                'ios_app_url' => 'https://apps.apple.com/br/app/ifood-pedir-delivery-em-casa/id483017239',
+                'address' => 'Delivery em Paraíso do Tocantins via aplicativo',
+                'status' => Establishment::STATUS_ATIVO,
+            ],
+            [
+                'code' => 'ALIM-APP-02',
+                'name' => 'Aiqfome',
+                'category' => Establishment::CATEGORY_ALIMENTACAO,
+                'subcategory' => 'App de Comida',
+                'group_capacity' => 1,
+                'price_range' => 'Delivery por aplicativo em Paraíso do Tocantins',
+                'phone_whatsapp' => null,
+                'maps_url' => null,
+                'instagram_url' => null,
+                'android_app_url' => 'https://play.google.com/store/apps/details?id=com.vanuatu.aiqfome',
+                'ios_app_url' => 'https://apps.apple.com/br/app/aiqfome-delivery-de-tudo/id891143703',
+                'address' => 'Delivery em Paraíso do Tocantins via aplicativo',
                 'status' => Establishment::STATUS_ATIVO,
             ],
 

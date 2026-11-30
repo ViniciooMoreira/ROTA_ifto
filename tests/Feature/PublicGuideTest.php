@@ -175,9 +175,68 @@ class PublicGuideTest extends TestCase
 
         $transportResponse = $this->get('/eventos/'.$event->id.'/guia?category=transporte');
         $transportResponse->assertOk();
-        $transportResponse->assertSee('Google Play');
-        $transportResponse->assertSee('App Store');
+        $transportResponse->assertSee('Baixar na Google Play');
+        $transportResponse->assertSee('Baixar na App Store');
         $transportResponse->assertSee('https://play.google.com/store/apps/details?id=br.com.tifu.app', false);
+        $transportResponse->assertSee('aria-label="Baixar o TiFu na Google Play"', false);
+    }
+
+    public function test_guide_lists_food_delivery_apps_under_alimentacao(): void
+    {
+        $event = $this->event();
+        $this->establishment($event, [
+            'name' => 'iFood',
+            'code' => 'ALIM-APP-01',
+            'category' => Establishment::CATEGORY_ALIMENTACAO,
+            'subcategory' => 'App de Comida',
+            'android_app_url' => 'https://play.google.com/store/apps/details?id=br.com.brainweb.ifood',
+            'ios_app_url' => 'https://apps.apple.com/br/app/ifood-pedir-delivery-em-casa/id483017239',
+        ]);
+        $this->establishment($event, [
+            'name' => 'Aiqfome',
+            'code' => 'ALIM-APP-02',
+            'category' => Establishment::CATEGORY_ALIMENTACAO,
+            'subcategory' => 'App de Comida',
+            'android_app_url' => 'https://play.google.com/store/apps/details?id=com.vanuatu.aiqfome',
+            'ios_app_url' => 'https://apps.apple.com/br/app/aiqfome-delivery-de-tudo/id891143703',
+        ]);
+        $this->establishment($event, [
+            'name' => 'Texas Grill',
+            'code' => 'ALIM-01',
+            'category' => Establishment::CATEGORY_ALIMENTACAO,
+            'subcategory' => 'Restaurantes',
+        ]);
+
+        $apps = $this->get('/eventos/'.$event->id.'/guia?category=alimentacao&subcategory='.rawurlencode('App de Comida'));
+        $apps->assertOk();
+        $apps->assertSee('iFood');
+        $apps->assertSee('Aiqfome');
+        $apps->assertDontSee('Texas Grill');
+        $apps->assertSee('https://play.google.com/store/apps/details?id=br.com.brainweb.ifood', false);
+        $apps->assertSee('https://apps.apple.com/br/app/ifood-pedir-delivery-em-casa/id483017239', false);
+        $apps->assertSee('https://play.google.com/store/apps/details?id=com.vanuatu.aiqfome', false);
+        $apps->assertSee('https://apps.apple.com/br/app/aiqfome-delivery-de-tudo/id891143703', false);
+        $apps->assertSee('aria-label="Baixar o iFood na Google Play"', false);
+        $apps->assertSee('aria-label="Baixar o Aiqfome na App Store"', false);
+        $apps->assertDontSee('Abrir Rota no Maps');
+
+        $food = $this->get('/eventos/'.$event->id.'/guia?category=alimentacao');
+        $food->assertOk();
+        $food->assertSee('App de Comida');
+        $food->assertSee('Texas Grill');
+
+        $html = $food->getContent();
+        $appPillPos = strpos($html, '>App de Comida</a>');
+        $restaurantesPillPos = strpos($html, '>Restaurantes</a>');
+        $this->assertNotFalse($appPillPos);
+        $this->assertNotFalse($restaurantesPillPos);
+        $this->assertLessThan($restaurantesPillPos, $appPillPos);
+
+        $ifoodPos = strpos($html, '>iFood</a>');
+        $texasPos = strpos($html, '>Texas Grill</a>');
+        $this->assertNotFalse($ifoodPos);
+        $this->assertNotFalse($texasPos);
+        $this->assertLessThan($texasPos, $ifoodPos);
     }
 
     public function test_guide_displays_event_schedule_with_venue_maps_link(): void

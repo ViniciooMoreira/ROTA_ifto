@@ -445,10 +445,22 @@
                             @endif
                             @if ($establishment->isMobilityApp())
                                 @if ($establishment->android_app_url)
-                                    <a href="{{ $establishment->android_app_url }}" class="button" target="_blank" rel="noopener noreferrer">Google Play</a>
+                                    <a
+                                        href="{{ $establishment->android_app_url }}"
+                                        class="button"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label="Baixar o {{ $establishment->name }} na Google Play"
+                                    >Baixar na Google Play</a>
                                 @endif
                                 @if ($establishment->ios_app_url)
-                                    <a href="{{ $establishment->ios_app_url }}" class="button button--outline" target="_blank" rel="noopener noreferrer">App Store</a>
+                                    <a
+                                        href="{{ $establishment->ios_app_url }}"
+                                        class="button button--outline"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label="Baixar o {{ $establishment->name }} na App Store"
+                                    >Baixar na App Store</a>
                                 @endif
                             @else
                                 <a href="{{ $establishment->googleMapsUrl() }}" class="button button--outline" target="_blank" rel="noopener noreferrer">Abrir Rota no Maps</a>

@@ -151,6 +151,12 @@ class EventController extends Controller
                 ->pluck('subcategory')
             : collect();
 
+        if ($selectedCategory === Establishment::CATEGORY_ALIMENTACAO) {
+            $availableSubcategories = $availableSubcategories
+                ->sortBy(fn (string $sub): string => $sub === 'App de Comida' ? '0' : '1'.$sub)
+                ->values();
+        }
+
         $subcategory = $request->query('subcategory');
         $selectedSubcategory = is_string($subcategory) && $availableSubcategories->contains($subcategory)
             ? $subcategory
@@ -164,6 +170,13 @@ class EventController extends Controller
             ->when(
                 $selectedSubcategory,
                 fn ($query) => $query->where('subcategory', $selectedSubcategory),
+            )
+            ->when(
+                $selectedCategory === Establishment::CATEGORY_ALIMENTACAO,
+                fn ($query) => $query->orderByRaw(
+                    'CASE WHEN subcategory = ? THEN 0 ELSE 1 END',
+                    ['App de Comida'],
+                ),
             )
             ->orderBy('subcategory')
             ->orderBy('name')

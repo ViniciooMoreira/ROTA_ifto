@@ -106,12 +106,12 @@
             <x-field-error name="instagram_url" />
         </div>
         <div class="mb-4">
-            <label for="establishment-android-app-url" class="block font-medium mb-1">Link Google Play — Android (opcional, para apps de transporte)</label>
+            <label for="establishment-android-app-url" class="block font-medium mb-1">Link Google Play — Android (opcional, para apps de mobilidade ou comida)</label>
             <input id="establishment-android-app-url" type="url" name="android_app_url" value="{{ old('android_app_url', $establishment->android_app_url ?? '') }}" class="w-full rounded border px-3 py-2" {!! form_control_attrs('android_app_url', false, $errors) !!}>
             <x-field-error name="android_app_url" />
         </div>
         <div class="mb-4">
-            <label for="establishment-ios-app-url" class="block font-medium mb-1">Link App Store — iOS (opcional, para apps de transporte)</label>
+            <label for="establishment-ios-app-url" class="block font-medium mb-1">Link App Store — iOS (opcional, para apps de mobilidade ou comida)</label>
             <input id="establishment-ios-app-url" type="url" name="ios_app_url" value="{{ old('ios_app_url', $establishment->ios_app_url ?? '') }}" class="w-full rounded border px-3 py-2" {!! form_control_attrs('ios_app_url', false, $errors) !!}>
             <x-field-error name="ios_app_url" />
         </div>
