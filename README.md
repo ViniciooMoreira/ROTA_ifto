@@ -101,6 +101,8 @@ O que já existe no código hoje (v2.4):
 | Tela | Preview |
 | --- | --- |
 | Início (eventos ativos) | ![Início](docs/img/inicio.png) |
+| Modo escuro | ![Modo escuro](docs/img/modo-escuro.png) |
+| Turismo com foto | ![Turismo](docs/img/turismo.png) |
 | Lista de eventos | ![Eventos](docs/img/eventos.png) |
 | Formulário de evento | ![Novo evento](docs/img/evento-form.png) |
 | Guia do participante | ![Guia](docs/img/guia.png) |
