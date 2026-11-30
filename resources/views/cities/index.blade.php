@@ -28,11 +28,11 @@
                     <div class="card-actions">
                         <a href="{{ route('cities.show', $city) }}" class="button">Gerenciar locais</a>
                         <a href="{{ route('cities.edit', $city) }}" class="button button--outline">Editar</a>
-                        <form method="POST" action="{{ route('cities.destroy', $city) }}">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="button button--danger">Excluir</button>
-                        </form>
+                        <x-confirm-delete-form
+                            :action="route('cities.destroy', $city)"
+                            type="a cidade"
+                            :name="$city->name"
+                        />
                     </div>
                 </li>
             @endforeach

@@ -335,12 +335,17 @@ class EventController extends Controller
     private function attributes(): array
     {
         return [
-            'name' => 'nome',
-            'city' => 'cidade',
-            'start_date' => 'data de início',
-            'end_date' => 'data de término',
-            'location_address' => 'endereço do local',
-            'is_active' => 'situação',
+            'name' => 'o nome',
+            'city' => 'a cidade',
+            'city_id' => 'a cidade cadastrada',
+            'start_date' => 'a data de início do evento',
+            'end_date' => 'a data de término do evento',
+            'location_address' => 'o endereço do local',
+            'is_active' => 'a situação',
+            'banner_upload' => 'o banner do evento',
+            'campus_map_mode' => 'o mapa dos blocos do campus',
+            'campus_map_upload' => 'a imagem do mapa do campus',
+            'copy_establishments_from' => 'o evento de origem',
         ];
     }
 }

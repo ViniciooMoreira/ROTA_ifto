@@ -57,11 +57,12 @@
                             </div>
                             <p>{{ $notice->message }}</p>
                             @if ($isAdmin)
-                                <form method="POST" action="{{ route('notices.destroy', $notice) }}">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="button button--danger">Excluir aviso</button>
-                                </form>
+                                <x-confirm-delete-form
+                                    :action="route('notices.destroy', $notice)"
+                                    type="o aviso"
+                                    :name="$notice->title"
+                                    button="Excluir aviso"
+                                />
                             @endif
                         </li>
                     @endforeach
@@ -75,22 +76,25 @@
                     <summary>
                         <span class="accordion-title">+ Publicar novo aviso</span>
                     </summary>
-                    <form method="POST" action="{{ route('events.notices.store', $event) }}" class="notice-form">
+                    <form method="POST" action="{{ route('events.notices.store', $event) }}" class="notice-form" novalidate>
                         @csrf
                         <div>
-                            <label class="block text-sm font-medium mb-1" for="notice-title">Título do aviso</label>
-                            <input id="notice-title" type="text" name="title" placeholder="Ex.: Mudança de horário do vôlei de areia" required class="w-full rounded border px-3 py-2">
+                            <label class="block text-sm font-medium mb-1" for="notice-title">Título do aviso <x-required-mark /></label>
+                            <input id="notice-title" type="text" name="title" placeholder="Ex.: Mudança de horário do vôlei de areia" value="{{ old('title') }}" class="w-full rounded border px-3 py-2" {!! form_control_attrs('title', true, $errors) !!}>
+                            <x-field-error name="title" />
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1" for="notice-message">Mensagem</label>
-                            <textarea id="notice-message" name="message" rows="2" placeholder="Descreva o comunicado para os participantes..." required class="w-full rounded border px-3 py-2"></textarea>
+                            <label class="block text-sm font-medium mb-1" for="notice-message">Mensagem <x-required-mark /></label>
+                            <textarea id="notice-message" name="message" rows="2" placeholder="Descreva o comunicado para os participantes..." class="w-full rounded border px-3 py-2" {!! form_control_attrs('message', true, $errors) !!}>{{ old('message') }}</textarea>
+                            <x-field-error name="message" />
                         </div>
                         <div>
                             <label class="block text-sm font-medium mb-1" for="notice-level">Tipo</label>
-                            <select id="notice-level" name="level" class="w-full rounded border px-3 py-2">
-                                <option value="info">Aviso informativo</option>
-                                <option value="alerta">Alerta urgente</option>
+                            <select id="notice-level" name="level" class="w-full rounded border px-3 py-2" {!! form_control_attrs('level', false, $errors) !!}>
+                                <option value="info" @selected(old('level', 'info') === 'info')>Aviso informativo</option>
+                                <option value="alerta" @selected(old('level') === 'alerta')>Alerta urgente</option>
                             </select>
+                            <x-field-error name="level" />
                         </div>
                         <button type="submit" class="button">Publicar aviso</button>
                     </form>
@@ -252,11 +256,11 @@
                             @if ($isAdmin)
                                 <div class="card-actions">
                                     <a href="{{ route('schedules.edit', $item) }}" class="button button--outline">Editar</a>
-                                    <form method="POST" action="{{ route('schedules.destroy', $item) }}">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="button button--danger">Excluir</button>
-                                    </form>
+                                    <x-confirm-delete-form
+                                        :action="route('schedules.destroy', $item)"
+                                        type="a atividade"
+                                        :name="$item->title"
+                                    />
                                 </div>
                             @endif
                         </li>
@@ -454,11 +458,11 @@
                             @endif
                             @if ($isAdmin)
                                 <a href="{{ route('establishments.edit', $establishment) }}" class="button button--outline">Editar</a>
-                                <form method="POST" action="{{ route('establishments.destroy', $establishment) }}">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="button button--danger">Excluir</button>
-                                </form>
+                                <x-confirm-delete-form
+                                    :action="route('establishments.destroy', $establishment)"
+                                    type="o local"
+                                    :name="$establishment->name"
+                                />
                             @endif
                         </div>
                     </li>

@@ -16,9 +16,9 @@ class EventNoticeController extends Controller
             'message' => ['required', 'string', 'max:1000'],
             'level' => ['required', 'in:info,alerta'],
         ], [], [
-            'title' => 'título do aviso',
-            'message' => 'mensagem',
-            'level' => 'tipo',
+            'title' => 'o título do aviso',
+            'message' => 'a mensagem',
+            'level' => 'o tipo',
         ]);
 
         $event->notices()->create($data);

@@ -12,35 +12,32 @@
             <h1 class="page-title">Entrar</h1>
         </header>
 
-        <form method="post" action="{{ route('admin.login.submit') }}" class="card form-stack">
+        <form method="post" action="{{ route('admin.login.submit') }}" class="card form-stack" novalidate>
             @csrf
 
-            @if ($errors->any())
-                <p class="form-error" role="alert">{{ $errors->first() }}</p>
-            @endif
-
             <div class="form-field">
-                <label for="username">Usuário</label>
+                <label for="username">Usuário <x-required-mark /></label>
                 <input
                     id="username"
                     type="text"
                     name="username"
                     value="{{ old('username') }}"
                     autocomplete="username"
-                    required
                     autofocus
+                    {!! form_control_attrs('username', true, $errors) !!}
                 >
+                <x-field-error name="username" />
             </div>
 
             <div class="form-field">
-                <label for="password">Senha</label>
+                <label for="password">Senha <x-required-mark /></label>
                 <div class="password-field">
                     <input
                         id="password"
                         type="password"
                         name="password"
                         autocomplete="current-password"
-                        required
+                        {!! form_control_attrs('password', true, $errors) !!}
                     >
                     <button
                         type="button"
@@ -61,6 +58,7 @@
                         </svg>
                     </button>
                 </div>
+                <x-field-error name="password" />
             </div>
 
             <button type="submit" class="button">Entrar</button>

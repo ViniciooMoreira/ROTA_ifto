@@ -66,11 +66,11 @@
                                 <p class="badge">{{ $establishment->statusLabel() }}</p>
                                 <div class="card-actions">
                                     <a href="{{ route('establishments.edit', $establishment) }}" class="button button--outline">Editar</a>
-                                    <form method="POST" action="{{ route('establishments.destroy', $establishment) }}">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="button button--danger">Excluir</button>
-                                    </form>
+                                    <x-confirm-delete-form
+                                        :action="route('establishments.destroy', $establishment)"
+                                        type="o local"
+                                        :name="$establishment->name"
+                                    />
                                 </div>
                             </article>
                         @endforeach

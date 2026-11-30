@@ -68,6 +68,8 @@
             </p>
         </footer>
 
+        <x-confirm-delete-dialog />
+
         <button
             type="button"
             class="theme-toggle"

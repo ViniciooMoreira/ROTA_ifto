@@ -109,17 +109,17 @@ class EventScheduleController extends Controller
             'venue_address' => ['required', 'string', 'max:255'],
             'venue_maps_url' => ['nullable', 'url', 'max:2048'],
         ], [], [
-            'day_date' => 'data',
-            'day_label' => 'dia da semana',
-            'start_time' => 'horário de início',
-            'end_time' => 'horário de término',
-            'sport' => 'categoria / tipo',
-            'title' => 'título da atividade',
-            'speaker' => 'palestrante / responsável',
-            'venue_name' => 'local',
-            'room' => 'sala / bloco',
-            'venue_address' => 'endereço do local',
-            'venue_maps_url' => 'link do Google Maps',
+            'day_date' => 'a data',
+            'day_label' => 'o dia da semana',
+            'start_time' => 'o horário de início',
+            'end_time' => 'o horário de término',
+            'sport' => 'a categoria / tipo',
+            'title' => 'o título da atividade',
+            'speaker' => 'o palestrante / responsável',
+            'venue_name' => 'o local',
+            'room' => 'a sala / bloco',
+            'venue_address' => 'o endereço do local',
+            'venue_maps_url' => 'o link do Google Maps',
         ]);
     }
 }

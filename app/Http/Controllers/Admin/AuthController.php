@@ -30,8 +30,8 @@ class AuthController extends Controller
             'username' => ['required', 'string'],
             'password' => ['required', 'string'],
         ], [], [
-            'username' => 'usuário',
-            'password' => 'senha',
+            'username' => 'o usuário',
+            'password' => 'a senha',
         ]);
 
         $rateLimitKey = 'admin-login:'.$request->ip();

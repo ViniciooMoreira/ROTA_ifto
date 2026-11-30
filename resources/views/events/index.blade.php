@@ -26,11 +26,11 @@
                         <a href="{{ route('events.guide', $event) }}" class="button button--outline">Guia</a>
                         @if ($isAdmin)
                             <a href="{{ route('events.edit', $event) }}" class="button button--outline">Editar</a>
-                            <form method="POST" action="{{ route('events.destroy', $event) }}">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="button button--danger">Excluir</button>
-                            </form>
+                            <x-confirm-delete-form
+                                :action="route('events.destroy', $event)"
+                                type="o evento"
+                                :name="$event->name"
+                            />
                         @endif
                     </div>
                 </li>

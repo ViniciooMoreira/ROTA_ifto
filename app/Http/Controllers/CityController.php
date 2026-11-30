@@ -132,10 +132,10 @@ class CityController extends Controller
     private function attributes(): array
     {
         return [
-            'name' => 'nome da cidade',
-            'campus_address' => 'endereço do campus',
-            'campus_map_mode' => 'mapa dos blocos do campus',
-            'campus_map_upload' => 'imagem do mapa do campus',
+            'name' => 'o nome da cidade',
+            'campus_address' => 'o endereço do campus',
+            'campus_map_mode' => 'o mapa dos blocos do campus',
+            'campus_map_upload' => 'a imagem do mapa do campus',
         ];
     }
 }

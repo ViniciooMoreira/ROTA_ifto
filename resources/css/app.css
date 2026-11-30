@@ -593,11 +593,16 @@ html[data-theme="dark"] .search input::placeholder {
     transform: translateY(-50%);
 }
 
-.password-toggle:hover,
+.password-toggle:hover {
+    color: var(--color-text);
+    background: var(--color-beige);
+}
+
 .password-toggle:focus-visible {
     color: var(--color-text);
     background: var(--color-beige);
-    outline: none;
+    outline: 3px solid var(--color-ifto-green);
+    outline-offset: 2px;
 }
 
 .password-toggle .icon-eye-off {
@@ -619,6 +624,46 @@ html[data-theme="dark"] .search input::placeholder {
     background: rgb(205 25 30 / 10%);
     color: var(--color-button);
     font-weight: 600;
+}
+
+.required-mark {
+    margin-left: 0.15rem;
+    color: var(--color-ifto-red);
+    font-weight: 700;
+    text-decoration: none;
+    cursor: help;
+}
+
+.field-error {
+    display: block;
+    margin: 0.35rem 0 0;
+    color: var(--color-button);
+    font-family: var(--font-ui);
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.form-field input[aria-invalid="true"],
+.form-field textarea[aria-invalid="true"],
+.form-field select[aria-invalid="true"],
+input[aria-invalid="true"],
+textarea[aria-invalid="true"],
+select[aria-invalid="true"] {
+    border-color: var(--color-button);
+}
+
+.button:focus-visible,
+.button--outline:focus-visible,
+.button--danger:focus-visible,
+.text-link:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--color-ifto-green);
+    outline-offset: 3px;
 }
 
 .search {
@@ -1566,4 +1611,44 @@ html[data-theme="dark"] .search input::placeholder {
     .meta {
         grid-template-columns: 1fr 1fr;
     }
+}
+
+.confirm-delete-dialog {
+    width: min(28rem, calc(100vw - 2rem));
+    padding: 0;
+    border: 1px solid rgb(36 128 50 / 25%);
+    border-radius: var(--radius-card, 0.75rem);
+    background: var(--color-surface, #fff);
+    color: var(--color-ink, #1a1a1a);
+    box-shadow: 0 18px 48px rgb(0 0 0 / 22%);
+}
+
+.confirm-delete-dialog::backdrop {
+    background: rgb(12 28 18 / 55%);
+}
+
+.confirm-delete-dialog__panel {
+    padding: 1.35rem 1.4rem 1.25rem;
+}
+
+.confirm-delete-dialog__title {
+    margin: 0 0 0.65rem;
+    font-family: var(--font-ui);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-ifto-green-dark, #1f6b2a);
+}
+
+.confirm-delete-dialog__message {
+    margin: 0 0 1.25rem;
+    font-family: var(--font-ui);
+    font-size: 0.98rem;
+    line-height: 1.45;
+}
+
+.confirm-delete-dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    justify-content: flex-end;
 }

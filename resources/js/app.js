@@ -6,3 +6,4 @@ import './establishments-search';
 import './password-toggle';
 import './theme-toggle';
 import './tourism-fields-toggle';
+import './confirm-delete';
