@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://rotaifto.infinityfree.me">
-    <img src="docs/img/logo-rota-ifto.jpg" alt="Logo Rota IFTO" width="160">
+    <img src="docs/img/logo-rota-ifto.png" alt="Logo Rota IFTO" width="160">
   </a>
 </p>
 
