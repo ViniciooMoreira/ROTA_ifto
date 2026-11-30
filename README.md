@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://rotaifto.infinityfree.me">
+    <img src="docs/img/logo-rota-ifto.jpg" alt="Logo Rota IFTO" width="160">
+  </a>
+</p>
+
 # Rota IFTO
 
 Guia do participante para eventos do IFTO: centraliza hospedagem, alimentação, transporte, turismo e pontos de emergência da cidade em um só lugar.
