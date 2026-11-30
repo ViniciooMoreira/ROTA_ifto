@@ -48,7 +48,7 @@
         </div>
         <div class="mb-4">
             <label class="block font-medium mb-1">Categoria</label>
-            <select name="category" class="w-full rounded border px-3 py-2">
+            <select name="category" data-category-select class="w-full rounded border px-3 py-2">
                 <option value="">Selecione</option>
                 @foreach (\App\Models\Establishment::categoryOptions() as $value => $label)
                     <option value="{{ $value }}" @selected($selectedCategory === $value)>{{ $label }}</option>
@@ -115,28 +115,30 @@
             <input type="url" name="ios_app_url" value="{{ old('ios_app_url', $establishment->ios_app_url ?? '') }}" class="w-full rounded border px-3 py-2">
             @error('ios_app_url') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
         </div>
-        <div class="mb-4">
-            <label class="block font-medium mb-1">Descrição curta (opcional, usada em Turismo)</label>
-            <textarea name="description" rows="3" class="w-full rounded border px-3 py-2">{{ old('description', $establishment->description ?? '') }}</textarea>
-            @error('description') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-        </div>
-        <div class="mb-4">
-            <label class="block font-medium mb-1">Fotografia (opcional, usada em Turismo)</label>
-            @if (filled($establishment->image_path))
-                <p class="muted text-sm mb-2">Imagem atual: {{ $establishment->image_path }}</p>
-            @endif
-            <input type="file" name="image" accept="image/*" class="w-full rounded border px-3 py-2">
-            @error('image') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-        </div>
-        <div class="mb-4">
-            <label class="block font-medium mb-1">Texto alternativo da fotografia</label>
-            <input type="text" name="image_alt" value="{{ old('image_alt', $establishment->image_alt ?? '') }}" class="w-full rounded border px-3 py-2">
-            @error('image_alt') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-        </div>
-        <div class="mb-4">
-            <label class="block font-medium mb-1">Crédito da fotografia</label>
-            <input type="text" name="image_credit" value="{{ old('image_credit', $establishment->image_credit ?? '') }}" class="w-full rounded border px-3 py-2">
-            @error('image_credit') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+        <div data-tourism-fields @if ($selectedCategory !== \App\Models\Establishment::CATEGORY_TURISMO) hidden @endif>
+            <div class="mb-4">
+                <label class="block font-medium mb-1">Descrição curta (opcional)</label>
+                <textarea name="description" rows="3" class="w-full rounded border px-3 py-2" @disabled($selectedCategory !== \App\Models\Establishment::CATEGORY_TURISMO)>{{ old('description', $establishment->description ?? '') }}</textarea>
+                @error('description') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+            </div>
+            <div class="mb-4">
+                <label class="block font-medium mb-1">Fotografia (opcional)</label>
+                @if (filled($establishment->image_path))
+                    <p class="muted text-sm mb-2">Imagem atual: {{ $establishment->image_path }}</p>
+                @endif
+                <input type="file" name="image" accept="image/*" class="w-full rounded border px-3 py-2" @disabled($selectedCategory !== \App\Models\Establishment::CATEGORY_TURISMO)>
+                @error('image') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+            </div>
+            <div class="mb-4">
+                <label class="block font-medium mb-1">Texto alternativo da fotografia</label>
+                <input type="text" name="image_alt" value="{{ old('image_alt', $establishment->image_alt ?? '') }}" class="w-full rounded border px-3 py-2" @disabled($selectedCategory !== \App\Models\Establishment::CATEGORY_TURISMO)>
+                @error('image_alt') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+            </div>
+            <div class="mb-4">
+                <label class="block font-medium mb-1">Crédito da fotografia</label>
+                <input type="text" name="image_credit" value="{{ old('image_credit', $establishment->image_credit ?? '') }}" class="w-full rounded border px-3 py-2" @disabled($selectedCategory !== \App\Models\Establishment::CATEGORY_TURISMO)>
+                @error('image_credit') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+            </div>
         </div>
         <button type="submit" class="button">Atualizar</button>
     </form>

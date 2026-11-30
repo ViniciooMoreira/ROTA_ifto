@@ -89,11 +89,13 @@ html[data-theme="dark"] {
 
 html {
     -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
 }
 
 body {
     margin: 0;
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     background: var(--color-background);
@@ -101,6 +103,7 @@ body {
     font-family: var(--font-text);
     font-size: 1.0625rem;
     line-height: var(--leading-text);
+    overflow-x: clip;
 }
 
 img,
@@ -264,9 +267,10 @@ svg {
 }
 
 .site-footer {
+    margin-top: auto;
     background: var(--color-beige);
     border-radius: 1.75rem 1.75rem 0 0;
-    padding: var(--space-lg) var(--space-md) 4.75rem;
+    padding: var(--space-lg) var(--space-md) max(var(--space-xl), env(safe-area-inset-bottom, 0px));
     color: var(--color-text);
     text-align: center;
 }
@@ -279,8 +283,8 @@ svg {
 
 .theme-toggle {
     position: fixed;
-    right: 24px;
-    bottom: 24px;
+    right: max(16px, env(safe-area-inset-right, 0px));
+    bottom: max(16px, env(safe-area-inset-bottom, 0px));
     z-index: 40;
     display: inline-flex;
     align-items: center;
@@ -1438,10 +1442,9 @@ html[data-theme="dark"] .search input::placeholder {
 
 .event-showcase {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
     gap: 1.25rem;
-    margin-left: 0;
-    margin-right: 0;
+    margin: 0;
     padding: 0;
     list-style: none;
 }

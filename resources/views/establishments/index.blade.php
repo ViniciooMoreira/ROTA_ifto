@@ -12,7 +12,7 @@
 
     <div class="search">
         <label class="visually-hidden" for="busca-estabelecimentos">Buscar estabelecimento</label>
-        <input id="busca-estabelecimentos" type="search" placeholder="Buscar: pizza, farmácia, táxi…" autocomplete="off">
+        <input id="busca-estabelecimentos" type="search" placeholder="Buscar: hotel, farmácia, táxi…" autocomplete="off">
     </div>
 
     @if ($establishments->isEmpty())

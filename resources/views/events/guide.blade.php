@@ -279,7 +279,7 @@
                         >
                     </a>
                     <div class="campus-map-sidebar">
-                        <p class="card-kicker">Mapa dos blocos · IFTO Câmpus Paraíso do Tocantins</p>
+                        <p class="card-kicker">Mapa dos blocos · IFTO Campus Paraíso do Tocantins</p>
                         <ol class="campus-legend">
                             <li><span class="campus-pin">1</span> Estacionamento</li>
                             <li><span class="campus-pin">2</span> Biblioteca do Campus</li>
@@ -334,7 +334,7 @@
             <input
                 id="busca-guia"
                 type="search"
-                placeholder="Buscar: pizza, farmácia, táxi…"
+                placeholder="Buscar: hotel, farmácia, táxi…"
                 autocomplete="off"
                 @if ($establishments->isEmpty()) disabled @endif
             >

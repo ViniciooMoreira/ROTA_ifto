@@ -8,7 +8,7 @@
             <p class="home-hero-kicker">Guia do participante · IFTO</p>
             <h1 class="home-hero-title">Eventos ativos</h1>
             <p class="home-hero-text">
-                Escolha um evento abaixo para ver a programação, o mapa dos blocos do campus, hospedagem, alimentação, transporte e pontos de emergência da cidade.
+                Escolha um evento abaixo para ver a programação, o mapa dos blocos do campus, hospedagem, alimentação, transporte, pontos turísticos e pontos de emergência da cidade.
             </p>
         </div>
     </section>
