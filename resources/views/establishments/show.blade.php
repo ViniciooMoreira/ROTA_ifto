@@ -5,9 +5,9 @@
 @section('content')
     <article class="card card--detail card--{{ $establishment->category }} with-space">
         <a
-            href="{{ route('events.guide', $establishment->event) }}"
+            href="{{ route('events.guide', ['event' => $establishment->event, 'category' => $establishment->category]) }}#locais"
             class="card-close"
-            aria-label="Voltar ao guia de {{ $establishment->event->name }}"
+            aria-label="Voltar aos locais de {{ $establishment->event->name }}"
         ><span aria-hidden="true">&times;</span></a>
         @include('establishments.partials.tourism-media', ['establishment' => $establishment])
         <p class="card-kicker">
@@ -72,8 +72,6 @@
         <div class="card-actions">
             @if ($establishment->whatsappUrl())
                 <a href="{{ $establishment->whatsappUrl() }}" class="button" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
-            @elseif (! $establishment->isMobilityApp())
-                <p class="muted">WhatsApp não informado.</p>
             @endif
             @if ($establishment->isMobilityApp())
                 @if ($establishment->android_app_url)

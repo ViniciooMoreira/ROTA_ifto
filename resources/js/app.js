@@ -4,3 +4,4 @@ import './schedule-filter';
 import './guide-tabs';
 import './establishments-search';
 import './password-toggle';
+import './theme-toggle';

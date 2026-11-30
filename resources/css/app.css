@@ -67,6 +67,19 @@
     --focus-ring: 0 0 0 3px rgb(47 158 65 / 45%);
 }
 
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --color-text: #e8eaed;
+    --color-text-muted: #b4b8be;
+    --color-background: #17191d;
+    --color-surface: #252b33;
+    --color-line: #3a414b;
+    --color-beige: #1e2228;
+    --color-beige-deep: #2c323a;
+    --color-nav-pill: #323842;
+    --shadow-soft: 0 8px 24px rgb(0 0 0 / 35%);
+}
+
 
 *,
 *::before,
@@ -253,7 +266,7 @@ svg {
 .site-footer {
     background: var(--color-beige);
     border-radius: 1.75rem 1.75rem 0 0;
-    padding: var(--space-lg) var(--space-md) var(--space-xl);
+    padding: var(--space-lg) var(--space-md) 4.75rem;
     color: var(--color-text);
     text-align: center;
 }
@@ -262,6 +275,87 @@ svg {
     margin: 0;
     font-size: 0.875rem;
     line-height: 1.5;
+}
+
+.theme-toggle {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #7c1c1f;
+    color: #fff;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 22%);
+    cursor: pointer;
+    transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgb(0 0 0 / 28%);
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid var(--color-ifto-green);
+    outline-offset: 3px;
+}
+
+.theme-toggle-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.theme-toggle-icon--moon {
+    display: none;
+}
+
+html[data-theme="dark"] .theme-toggle {
+    background: #252b33;
+}
+
+html[data-theme="dark"] .theme-toggle-icon--sun {
+    display: none;
+}
+
+html[data-theme="dark"] .theme-toggle-icon--moon {
+    display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-toggle {
+        transition: none;
+    }
+
+    .theme-toggle:hover {
+        transform: none;
+    }
+}
+
+html[data-theme="dark"] .card-close,
+html[data-theme="dark"] .schedule-sport-badge,
+html[data-theme="dark"] .tourism-credit,
+html[data-theme="dark"] .notice-item--alerta {
+    background: #2c323a;
+    color: var(--color-text);
+    border-color: var(--color-line);
+}
+
+html[data-theme="dark"] .event-banner-media,
+html[data-theme="dark"] .guide-hero-banner,
+html[data-theme="dark"] .tourism-photo,
+html[data-theme="dark"] .map-embed {
+    background: var(--color-background);
+}
+
+html[data-theme="dark"] .search input::placeholder {
+    color: #8b9a91;
 }
 
 .visually-hidden {

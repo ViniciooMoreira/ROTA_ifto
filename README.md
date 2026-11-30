@@ -34,7 +34,7 @@ Repositório: [https://github.com/terrariaViniboy/ROTA_ifto](https://github.com/
 
 ## Funcionalidades
 
-O que já existe no código hoje (v2.3):
+O que já existe no código hoje (v2.4):
 
 **Identidade visual (cores)**
 
@@ -42,6 +42,13 @@ O que já existe no código hoje (v2.3):
 - Vermelho de botões/ação: `#cd191e` (hover: `#a01418`)
 - Fundo claro: `#f7faf6` · superfície: `#ffffff` · texto: `#1f2420`
 - Categorias de locais: hospedagem `#587594`, alimentação `#c58a43`, transporte `#287d72`, emergência `#b5474b`, **turismo `#71864a`** (verde-oliva)
+
+**Modo claro e modo escuro**
+
+- Botão flutuante (sol/lua) no canto inferior direito alterna entre tema claro e tema escuro
+- A preferência fica salva no navegador (`localStorage` com a chave `rota-theme`)
+- No modo escuro, fundos e textos usam tons de cinza (`#17191d`, `#252b33`); o verde IFTO (`#2f9e41` / `#248032`) e o vermelho de ação permanecem iguais
+- O tema é aplicado cedo no carregamento da página (`data-theme` no `<html>`) para evitar flash do tema errado
 
 **Para qualquer visitante**
 
@@ -53,6 +60,7 @@ O que já existe no código hoje (v2.3):
 - **Locais do evento** — estabelecimentos vinculados ao evento e compartilhados pela cidade, com filtro por categoria (`hospedagem`, `alimentacao`, `transporte`, `emergencia`, **`turismo`**), subcategorias, minimapa gratuito do Google Maps (`output=embed`), links de WhatsApp (`wa.me`), Instagram, Google Maps e apps locais de mobilidade (POP Move, IUBY e TiFu com Google Play e App Store)
 - **Categoria Turismo** — pontos turísticos e pontos de interesse da cidade (ex.: praças, mirantes, museus). No guia, o card de turismo usa visual próprio (faixa oliva `#71864a`), botão **Abrir Rota no Maps** e **não** exibe fotos nem mensagem de placeholder quando não há imagem
 - **Busca instantânea** — funciona em tempo real tanto no guia do evento quanto na lista geral de estabelecimentos (`/establishments`)
+- **Tema claro/escuro** — alternância pelo botão flutuante; a escolha persiste entre visitas no mesmo navegador
 
 **Para o administrador (após login)**
 
@@ -110,7 +118,7 @@ ROTA_ifto/
 ├── public/                 # Entrada HTTP, imagens de banners e mapa do campus
 ├── resources/
 │   ├── css/                # Estilos (Tailwind + CSS do guia)
-│   ├── js/                 # Entrada Vite, abas do guia, filtro de programação e buscas em tempo real
+│   ├── js/                 # Entrada Vite, abas do guia, filtro de programação, buscas e toggle de tema claro/escuro
 │   └── views/              # Telas Blade (home, events, cities, schedules, establishments e admin)
 ├── routes/web.php          # Rotas públicas e /admin
 └── tests/Feature/          # Testes do guia, CRUDs, cidades, programações, avisos e proteção admin
@@ -291,6 +299,7 @@ Evolução planejada e entregas concluídas:
 - [x] Programação interativa (esportiva e acadêmica), mapa do campus configurável, mural de avisos, banners de eventos e CRUD de cidades
 - [x] Categoria **Turismo** nos locais (cor oliva `#71864a`, rota no Maps, sem fotos/placeholder)
 - [x] Identidade visual alinhada ao verde IFTO (`#2f9e41`) e vermelho de ação (`#cd191e`)
+- [x] Modo claro e modo escuro com preferência salva no navegador
 - [ ] Melhorias de acessibilidade nos formulários de cadastro e edição
 - [ ] Sistema de avaliações/comentários e suporte offline (PWA)
 
