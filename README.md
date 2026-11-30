@@ -20,6 +20,7 @@ Guia do participante para eventos do IFTO: centraliza hospedagem, alimentação,
 
 - [Sobre o projeto](#sobre-o-projeto)
 - [Documentação do projeto](#documentação-do-projeto)
+- [Link do site](#link-do-site)
 - [Funcionalidades](#funcionalidades)
 - [Demonstração](#demonstração)
 - [Tecnologias utilizadas](#tecnologias-utilizadas)
@@ -31,13 +32,6 @@ Guia do participante para eventos do IFTO: centraliza hospedagem, alimentação,
 - [Como contribuir](#como-contribuir)
 - [Licença](#licença)
 - [Autores](#autores)
-
-## Documentação do projeto
-
-A documentação em PDF está no repositório:
-
-**[Abrir Documentação do projeto (PDF)](docs/Documentacao-Rota-IFTO.pdf)**
-
 ## Sobre o projeto
 
 Em eventos do Instituto Federal do Tocantins (IFTO), participantes e equipes precisam achar rápido onde dormir, comer, se locomover, conhecer a cidade e buscar ajuda. Hoje essa informação costuma ficar espalhada em mensagens, planilhas e links soltos.
@@ -45,6 +39,16 @@ Em eventos do Instituto Federal do Tocantins (IFTO), participantes e equipes pre
 O **Rota IFTO** concentra esses dados por evento: a pessoa abre o guia (`/eventos/{evento}/guia`), filtra por categoria e chega ao WhatsApp ou ao mapa do lugar. Visitantes só visualizam. Quem organiza entra na área administrativa para cadastrar, editar e excluir.
 
 Repositório: [https://github.com/terrariaViniboy/ROTA_ifto](https://github.com/terrariaViniboy/ROTA_ifto)
+
+## Documentação do projeto
+
+A documentação em PDF está no repositório:
+
+**[Abrir Documentação do projeto (PDF)](docs/Documentacao-Rota-IFTO.pdf)**
+
+## Link do site
+
+**[https://rotaifto.infinityfree.me](https://rotaifto.infinityfree.me)**
 
 ## Funcionalidades
 
