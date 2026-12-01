@@ -530,6 +530,51 @@ html[data-theme="dark"] .search input::placeholder {
     width: 100%;
 }
 
+.admin-form-panel {
+    max-width: 42rem;
+    margin: 0;
+    padding: 1.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-soft);
+}
+
+.admin-form-panel label {
+    color: var(--color-text);
+}
+
+.admin-form-panel .muted {
+    color: var(--color-text-muted);
+}
+
+.admin-form-panel input,
+.admin-form-panel select,
+.admin-form-panel textarea {
+    border: 1px solid var(--color-line);
+    background: var(--color-background);
+    color: var(--color-text);
+}
+
+.admin-form-panel input::placeholder,
+.admin-form-panel textarea::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+}
+
+.admin-form-panel fieldset,
+.admin-form-panel [data-schedule-row],
+.admin-form-panel .admin-form-inset {
+    border: 1px solid var(--color-line);
+    background: transparent;
+    color: var(--color-text);
+}
+
+.admin-form-panel legend {
+    color: var(--color-text);
+}
+
 .form-stack {
     display: flex;
     flex-direction: column;

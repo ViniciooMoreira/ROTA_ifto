@@ -10,7 +10,7 @@
     <p><a href="{{ route('cities.show', $city) }}" class="text-link">Voltar para {{ $city->name }}</a></p>
 
     <h1 class="mb-6 text-3xl font-semibold with-space">Editar cidade</h1>
-    <form method="POST" action="{{ route('cities.update', $city) }}" enctype="multipart/form-data" class="max-w-2xl rounded border border-stone-200 bg-white p-5" novalidate>
+    <form method="POST" action="{{ route('cities.update', $city) }}" enctype="multipart/form-data" class="admin-form-panel" novalidate>
         @csrf
         @method('PUT')
         <div class="mb-4">

@@ -10,7 +10,7 @@
     <p><a href="{{ route('cities.index') }}" class="text-link">Voltar para Cidades</a></p>
 
     <h1 class="mb-6 text-3xl font-semibold with-space">Nova cidade / campus</h1>
-    <form method="POST" action="{{ route('cities.store') }}" enctype="multipart/form-data" class="max-w-2xl rounded border border-stone-200 bg-white p-5" novalidate>
+    <form method="POST" action="{{ route('cities.store') }}" enctype="multipart/form-data" class="admin-form-panel" novalidate>
         @csrf
         <div class="mb-4">
             <label for="city-name" class="block font-medium mb-1">Nome da cidade <x-required-mark /></label>

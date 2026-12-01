@@ -10,7 +10,7 @@
     <h1 class="mb-6 text-3xl font-semibold with-space">Editar programação</h1>
     <p class="muted mb-4">Evento: <strong>{{ $event->name }}</strong></p>
 
-    <form method="POST" action="{{ route('schedules.update', $schedule) }}" class="max-w-2xl rounded border border-stone-200 bg-white p-5" novalidate>
+    <form method="POST" action="{{ route('schedules.update', $schedule) }}" class="admin-form-panel" novalidate>
         @csrf
         @method('PUT')
         <div class="mb-4">

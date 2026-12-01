@@ -11,7 +11,7 @@
     @endphp
 
     <h1 class="mb-6 text-3xl font-semibold">Novo estabelecimento</h1>
-    <form method="POST" action="{{ route('establishments.store') }}" enctype="multipart/form-data" class="max-w-2xl rounded border border-stone-200 bg-white p-5" novalidate>
+    <form method="POST" action="{{ route('establishments.store') }}" enctype="multipart/form-data" class="admin-form-panel" novalidate>
         @csrf
         @if (isset($cities) && $cities->isNotEmpty())
             <div class="mb-4">

@@ -11,7 +11,7 @@
     @endphp
 
     <h1 class="mb-6 text-3xl font-semibold">Editar estabelecimento</h1>
-    <form method="POST" action="{{ route('establishments.update', $establishment) }}" enctype="multipart/form-data" class="max-w-2xl rounded border border-stone-200 bg-white p-5" novalidate>
+    <form method="POST" action="{{ route('establishments.update', $establishment) }}" enctype="multipart/form-data" class="admin-form-panel" novalidate>
         @csrf
         @method('PUT')
         @if (isset($cities) && $cities->isNotEmpty())

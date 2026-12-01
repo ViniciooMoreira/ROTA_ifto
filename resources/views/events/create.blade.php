@@ -10,7 +10,7 @@
     @endphp
 
     <h1 class="mb-6 text-3xl font-semibold">Novo evento</h1>
-    <form method="POST" action="{{ route('events.store') }}" enctype="multipart/form-data" class="max-w-2xl rounded border border-stone-200 bg-white p-5" novalidate>
+    <form method="POST" action="{{ route('events.store') }}" enctype="multipart/form-data" class="admin-form-panel" novalidate>
         @csrf
         <div class="mb-4">
             <label for="event-name" class="block font-medium mb-1">Nome <x-required-mark /></label>
@@ -104,12 +104,12 @@
             </div>
         @endif
 
-        <fieldset class="mb-6 rounded border border-stone-200 p-4">
+        <fieldset class="mb-6 rounded border p-4 admin-form-inset">
             <legend class="px-1 font-semibold">Programações iniciais (opcional)</legend>
             <p class="muted mb-3 text-sm">Você já pode cadastrar atividades agora e também adicionar, editar ou excluir depois no guia do evento.</p>
 
             <div id="initial-schedules-list" class="grid gap-4">
-                <div class="rounded border border-stone-200 p-3" data-schedule-row>
+                <div class="rounded border p-3 admin-form-inset" data-schedule-row>
                     <div class="mb-2">
                         <label for="schedule-0-title" class="block text-sm font-medium mb-1">Título da atividade / jogo</label>
                         <input id="schedule-0-title" type="text" name="schedules[0][title]" placeholder="Ex.: Abertura Oficial" class="w-full rounded border px-3 py-1.5" {!! form_control_attrs('schedules.0.title', false, $errors) !!}>

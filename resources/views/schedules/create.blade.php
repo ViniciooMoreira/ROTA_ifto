@@ -10,7 +10,7 @@
     <h1 class="mb-6 text-3xl font-semibold with-space">Nova programação</h1>
     <p class="muted mb-4">Evento: <strong>{{ $event->name }}</strong></p>
 
-    <form method="POST" action="{{ route('events.schedules.store', $event) }}" class="max-w-2xl rounded border border-stone-200 bg-white p-5" novalidate>
+    <form method="POST" action="{{ route('events.schedules.store', $event) }}" class="admin-form-panel" novalidate>
         @csrf
         <div class="mb-4">
             <label for="schedule-title" class="block font-medium mb-1">Título da atividade <x-required-mark /></label>
