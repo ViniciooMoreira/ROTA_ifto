@@ -344,7 +344,7 @@ Este projeto está sob a licença [MIT](LICENSE).
 
 ## Autores
 
-- 1) Gustavo Romão Elástico;
-- 2) Jean Carlo Torres de Oliveira;
-- 3) João Emanuel Câmara Castro;
-- 4) Vinicio Moreira Carvalho.
+- Gustavo Romão Elástico;
+- Jean Carlo Torres de Oliveira;
+- João Emanuel Câmara Castro;
+- Vinicio Moreira Carvalho.
